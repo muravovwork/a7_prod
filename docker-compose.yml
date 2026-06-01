@@ -1,0 +1,113 @@
+# Локальная разработка MVP «А7» — изолированный стек (не пересекается с другими compose-проектами).
+# Префикс контейнеров/сети: COMPOSE_PROJECT_NAME=a7_prod
+# Порты вынесены из стандартных 80/5432/6379/3306.
+
+name: a7_prod
+
+services:
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: a7_prod_nginx
+    ports:
+      - "${A7_HTTP_PORT:-18080}:80"
+    volumes:
+      - ./docker/nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./admin:/var/www/admin:ro
+      - ./api:/var/www/api:ro
+      - ./frontend/dist:/var/www/frontend/dist:ro
+    depends_on:
+      - php
+    networks:
+      - a7_net
+    restart: unless-stopped
+
+  php:
+    build:
+      context: ./docker/php
+      dockerfile: Dockerfile
+    container_name: a7_prod_php
+    volumes:
+      - ./admin:/var/www/admin
+      - ./api:/var/www/api
+    environment:
+      APP_ENV: local
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    networks:
+      - a7_net
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: a7_prod_postgres
+    ports:
+      - "${A7_PG_PORT:-54321}:5432"
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-a7}
+      POSTGRES_USER: ${POSTGRES_USER:-a7}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-a7secret}
+    volumes:
+      - a7_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-a7} -d ${POSTGRES_DB:-a7}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - a7_net
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: a7_prod_redis
+    ports:
+      - "${A7_REDIS_PORT:-16379}:6379"
+    volumes:
+      - a7_redis_data:/data
+    networks:
+      - a7_net
+    restart: unless-stopped
+
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: a7_prod_mailpit
+    ports:
+      - "${A7_MAILPIT_UI_PORT:-18025}:8025"
+      - "${A7_MAILPIT_SMTP_PORT:-11025}:1025"
+    networks:
+      - a7_net
+    restart: unless-stopped
+
+  node:
+    image: node:22-alpine
+    container_name: a7_prod_node
+    working_dir: /app
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0 --port 5173"
+    ports:
+      - "${A7_VITE_PORT:-15173}:5173"
+    volumes:
+      - ./frontend:/app
+      - a7_node_modules:/app/node_modules
+    environment:
+      VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://api.a7.local:18080}
+    networks:
+      - a7_net
+    profiles:
+      - frontend-dev
+    restart: unless-stopped
+
+volumes:
+  a7_postgres_data:
+    name: a7_prod_postgres_data
+  a7_redis_data:
+    name: a7_prod_redis_data
+  a7_node_modules:
+    name: a7_prod_node_modules
+
+networks:
+  a7_net:
+    name: a7_prod_net
+    driver: bridge
