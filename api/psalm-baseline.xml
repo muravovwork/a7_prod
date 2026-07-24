@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<files psalm-version="6.16.1@f1f5de594dc76faf8784e02d3dc4716c91c6f6ac">
+  <file src="src/Catalog/Api/Factory/PropertyResponseFactory.php">
+    <PossiblyUnusedMethod>
+      <code><![CDATA[__construct]]></code>
+    </PossiblyUnusedMethod>
+  </file>
+  <file src="src/Catalog/Controller/Handler/GetFacetsHandler.php">
+    <PossiblyUnusedMethod>
+      <code><![CDATA[__construct]]></code>
+    </PossiblyUnusedMethod>
+  </file>
+  <file src="src/Catalog/Controller/Handler/PropertyHandler.php">
+    <PossiblyUnusedMethod>
+      <code><![CDATA[__construct]]></code>
+    </PossiblyUnusedMethod>
+  </file>
+  <file src="src/Content/Controller/Handler/GetPageHandler.php">
+    <PossiblyUnusedMethod>
+      <code><![CDATA[__construct]]></code>
+    </PossiblyUnusedMethod>
+  </file>
+  <file src="src/Content/Controller/Handler/ListPartnersHandler.php">
+    <PossiblyUnusedMethod>
+      <code><![CDATA[__construct]]></code>
+    </PossiblyUnusedMethod>
+  </file>
+  <file src="src/Content/Controller/Handler/NewsHandler.php">
+    <PossiblyUnusedMethod>
+      <code><![CDATA[__construct]]></code>
+    </PossiblyUnusedMethod>
+  </file>
+  <file src="src/Controller/Api/FacetController.php">
+    <UnusedClass>
+      <code><![CDATA[FacetController]]></code>
+    </UnusedClass>
+  </file>
+  <file src="src/Controller/Api/HealthController.php">
+    <RedundantCondition>
+      <code><![CDATA[null !== $pong]]></code>
+    </RedundantCondition>
+    <TooFewArguments>
+      <code><![CDATA[ping]]></code>
+    </TooFewArguments>
+    <UndefinedClass>
+      <code><![CDATA[$redis]]></code>
+      <code><![CDATA[$redis]]></code>
+      <code><![CDATA[$redis]]></code>
+      <code><![CDATA[RedisAdapter::createConnection($this->redisUrl)]]></code>
+      <code><![CDATA[RedisAdapter::createConnection($this->redisUrl)]]></code>
+      <code><![CDATA[RedisAdapter::createConnection($this->redisUrl)]]></code>
+    </UndefinedClass>
+    <UnusedClass>
+      <code><![CDATA[HealthController]]></code>
+    </UnusedClass>
+  </file>
+  <file src="src/Controller/Api/LeadController.php">
+    <UnusedClass>
+      <code><![CDATA[LeadController]]></code>
+    </UnusedClass>
+  </file>
+  <file src="src/Controller/Api/MainPageController.php">
+    <UnusedClass>
+      <code><![CDATA[MainPageController]]></code>
+    </UnusedClass>
+  </file>
+  <file src="src/Controller/Api/NewsController.php">
+    <UnusedClass>
+      <code><![CDATA[NewsController]]></code>
+    </UnusedClass>
+  </file>
+  <file src="src/Controller/Api/PageController.php">
+    <UnusedClass>
+      <code><![CDATA[PageController]]></code>
+    </UnusedClass>
+  </file>
+  <file src="src/Controller/Api/PartnerController.php">
+    <UnusedClass>
+      <code><![CDATA[PartnerController]]></code>
+    </UnusedClass>
+  </file>
+  <file src="src/Controller/Api/PropertyController.php">
+    <UnusedClass>
+      <code><![CDATA[PropertyController]]></code>
+    </UnusedClass>
+  </file>
+  <file src="src/DataFixtures/AppFixtures.php">
+    <UnusedClass>
+      <code><![CDATA[AppFixtures]]></code>
+    </UnusedClass>
+  </file>
+  <file src="src/Entity/FabSetting.php">
+    <PossiblyUnusedMethod>
+      <code><![CDATA[getCreatedAt]]></code>
+      <code><![CDATA[getId]]></code>
+      <code><![CDATA[getUpdatedAt]]></code>
+    </PossiblyUnusedMethod>
+  </file>
+  <file src="src/Entity/Lead.php">
+    <PossiblyUnusedMethod>
+      <code><![CDATA[getCreatedAt]]></code>
+      <code><![CDATA[getStatus]]></code>
+      <code><![CDATA[getUpdatedAt]]></code>
+      <code><![CDATA[isConsent]]></code>
+    </PossiblyUnusedMethod>
+  </file>
+  <file src="src/Entity/MainPageSetting.php">
+    <PossiblyUnusedMethod>
+      <code><![CDATA[getCreatedAt]]></code>
+      <code><![CDATA[getId]]></code>
+      <code><![CDATA[getUpdatedAt]]></code>
+    </PossiblyUnusedMethod>
+  </file>
+  <file src="src/Entity/News.php">
+    <PossiblyUnusedMethod>
+      <code><![CDATA[__construct]]></code>
+      <code><![CDATA[getCreatedAt]]></code>
+      <code><![CDATA[getCreatedBy]]></code>
+      <code><![CDATA[getUpdatedAt]]></code>
+      <code><![CDATA[isPublished]]></code>
+    </PossiblyUnusedMethod>
+  </file>
+  <file src="src/Entity/Page.php">
+    <PossiblyUnusedMethod>
+      <code><![CDATA[getCreatedAt]]></code>
+      <code><![CDATA[getId]]></code>
+      <code><![CDATA[getUpdatedAt]]></code>
+    </PossiblyUnusedMethod>
+  </file>
+  <file src="src/Entity/Partner.php">
+    <PossiblyUnusedMethod>
+      <code><![CDATA[__construct]]></code>
+      <code><![CDATA[getCreatedAt]]></code>
+      <code><![CDATA[getUpdatedAt]]></code>
+      <code><![CDATA[isPublished]]></code>
+    </PossiblyUnusedMethod>
+  </file>
+  <file src="src/Entity/Property.php">
+    <PossiblyUnusedMethod>
+      <code><![CDATA[__construct]]></code>
+      <code><![CDATA[getCreatedAt]]></code>
+      <code><![CDATA[getCreatedBy]]></code>
+      <code><![CDATA[getUpdatedAt]]></code>
+      <code><![CDATA[isPublished]]></code>
+    </PossiblyUnusedMethod>
+  </file>
+  <file src="src/Entity/PropertyImage.php">
+    <PossiblyUnusedMethod>
+      <code><![CDATA[getId]]></code>
+      <code><![CDATA[getProperty]]></code>
+    </PossiblyUnusedMethod>
+  </file>
+  <file src="src/EventSubscriber/ApiExceptionSubscriber.php">
+    <MissingOverrideAttribute>
+      <code><![CDATA[public static function getSubscribedEvents(): array]]></code>
+    </MissingOverrideAttribute>
+    <UnusedClass>
+      <code><![CDATA[ApiExceptionSubscriber]]></code>
+    </UnusedClass>
+  </file>
+  <file src="src/EventSubscriber/ApiRateLimitSubscriber.php">
+    <MissingOverrideAttribute>
+      <code><![CDATA[public static function getSubscribedEvents(): array]]></code>
+    </MissingOverrideAttribute>
+    <UnusedClass>
+      <code><![CDATA[ApiRateLimitSubscriber]]></code>
+    </UnusedClass>
+  </file>
+  <file src="src/EventSubscriber/HttpCacheSubscriber.php">
+    <MissingOverrideAttribute>
+      <code><![CDATA[public static function getSubscribedEvents(): array]]></code>
+    </MissingOverrideAttribute>
+    <UnusedClass>
+      <code><![CDATA[HttpCacheSubscriber]]></code>
+    </UnusedClass>
+  </file>
+  <file src="src/Homepage/Controller/Handler/GetHomepageHandler.php">
+    <PossiblyUnusedMethod>
+      <code><![CDATA[__construct]]></code>
+    </PossiblyUnusedMethod>
+  </file>
+  <file src="src/Infrastructure/Cache/ApiCacheService.php">
+    <PossiblyUnusedMethod>
+      <code><![CDATA[__construct]]></code>
+      <code><![CDATA[invalidateAll]]></code>
+      <code><![CDATA[invalidatePage]]></code>
+      <code><![CDATA[invalidateProperty]]></code>
+    </PossiblyUnusedMethod>
+    <RedundantCondition>
+      <code><![CDATA[false !== $raw && null !== $raw]]></code>
+      <code><![CDATA[null !== $raw]]></code>
+    </RedundantCondition>
+    <UndefinedClass>
+      <code><![CDATA[$this->redis]]></code>
+      <code><![CDATA[$this->redis]]></code>
+      <code><![CDATA[$this->redis]]></code>
+      <code><![CDATA[$this->redis]]></code>
+      <code><![CDATA[$this->redis]]></code>
+      <code><![CDATA[\Redis|\Relay\Relay]]></code>
+    </UndefinedClass>
+  </file>
+  <file src="src/Kernel.php">
+    <MissingOverrideAttribute>
+      <code><![CDATA[protected function build(ContainerBuilder $container): void]]></code>
+    </MissingOverrideAttribute>
+    <RedundantCast>
+      <code><![CDATA[(string) $raw]]></code>
+    </RedundantCast>
+  </file>
+  <file src="src/Lead/Controller/Handler/CreateLeadHandler.php">
+    <PossiblyUnusedMethod>
+      <code><![CDATA[__construct]]></code>
+    </PossiblyUnusedMethod>
+  </file>
+  <file src="src/Lead/Service/CreateLeadService.php">
+    <PossiblyUnusedMethod>
+      <code><![CDATA[__construct]]></code>
+    </PossiblyUnusedMethod>
+  </file>
+  <file src="src/MessageHandler/SendLeadEmailMessageHandler.php">
+    <UnusedClass>
+      <code><![CDATA[SendLeadEmailMessageHandler]]></code>
+    </UnusedClass>
+  </file>
+  <file src="src/Repository/NewsRepository.php">
+    <PossiblyUnusedMethod>
+      <code><![CDATA[__construct]]></code>
+    </PossiblyUnusedMethod>
+    <UnusedParam>
+      <code><![CDATA[$now]]></code>
+      <code><![CDATA[$now]]></code>
+      <code><![CDATA[$registry]]></code>
+      <code><![CDATA[$slug]]></code>
+    </UnusedParam>
+  </file>
+  <file src="src/Repository/PageRepository.php">
+    <PossiblyUnusedMethod>
+      <code><![CDATA[__construct]]></code>
+    </PossiblyUnusedMethod>
+    <UnusedParam>
+      <code><![CDATA[$registry]]></code>
+      <code><![CDATA[$slug]]></code>
+    </UnusedParam>
+  </file>
+  <file src="src/Repository/PartnerRepository.php">
+    <PossiblyUnusedMethod>
+      <code><![CDATA[__construct]]></code>
+    </PossiblyUnusedMethod>
+    <UnusedParam>
+      <code><![CDATA[$registry]]></code>
+    </UnusedParam>
+  </file>
+  <file src="src/Repository/PropertyRepository.php">
+    <PossiblyUnusedMethod>
+      <code><![CDATA[__construct]]></code>
+    </PossiblyUnusedMethod>
+    <UnusedParam>
+      <code><![CDATA[$now]]></code>
+      <code><![CDATA[$now]]></code>
+      <code><![CDATA[$registry]]></code>
+      <code><![CDATA[$slug]]></code>
+    </UnusedParam>
+  </file>
+  <file src="src/Serializer/ApiDataNormalizer.php">
+    <MissingOverrideAttribute>
+      <code><![CDATA[public function getSupportedTypes(?string $format): array]]></code>
+      <code><![CDATA[public function normalize(mixed $object, ?string $format = null, array $context = []): array]]></code>
+      <code><![CDATA[public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool]]></code>
+    </MissingOverrideAttribute>
+    <ParamNameMismatch>
+      <code><![CDATA[$object]]></code>
+    </ParamNameMismatch>
+    <UnusedClass>
+      <code><![CDATA[ApiDataNormalizer]]></code>
+    </UnusedClass>
+  </file>
+  <file src="src/Serializer/ApiListNormalizer.php">
+    <MissingOverrideAttribute>
+      <code><![CDATA[public function getSupportedTypes(?string $format): array]]></code>
+      <code><![CDATA[public function normalize(mixed $object, ?string $format = null, array $context = []): array]]></code>
+      <code><![CDATA[public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool]]></code>
+    </MissingOverrideAttribute>
+    <ParamNameMismatch>
+      <code><![CDATA[$object]]></code>
+    </ParamNameMismatch>
+    <UnusedClass>
+      <code><![CDATA[ApiListNormalizer]]></code>
+    </UnusedClass>
+  </file>
+  <file src="src/Serializer/PropertyNormalizer.php">
+    <MissingOverrideAttribute>
+      <code><![CDATA[public function getSupportedTypes(?string $format): array]]></code>
+      <code><![CDATA[public function normalize(mixed $object, ?string $format = null, array $context = []): array]]></code>
+      <code><![CDATA[public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool]]></code>
+    </MissingOverrideAttribute>
+    <ParamNameMismatch>
+      <code><![CDATA[$object]]></code>
+    </ParamNameMismatch>
+    <UnusedClass>
+      <code><![CDATA[PropertyNormalizer]]></code>
+    </UnusedClass>
+  </file>
+  <file src="src/Service/MainPageService.php">
+    <InvalidReturnStatement>
+      <code><![CDATA[$this->normalizer->normalize($p, 'json')]]></code>
+    </InvalidReturnStatement>
+    <InvalidReturnType>
+      <code><![CDATA[array]]></code>
+    </InvalidReturnType>
+    <NullableReturnStatement>
+      <code><![CDATA[$this->normalizer->normalize($p, 'json')]]></code>
+    </NullableReturnStatement>
+    <PossiblyUnusedMethod>
+      <code><![CDATA[__construct]]></code>
+    </PossiblyUnusedMethod>
+  </file>
+  <file src="src/Service/NewsService.php">
+    <PossiblyUnusedMethod>
+      <code><![CDATA[__construct]]></code>
+    </PossiblyUnusedMethod>
+  </file>
+  <file src="src/Service/PageService.php">
+    <PossiblyUnusedMethod>
+      <code><![CDATA[__construct]]></code>
+    </PossiblyUnusedMethod>
+  </file>
+  <file src="src/Service/PartnerService.php">
+    <PossiblyUnusedMethod>
+      <code><![CDATA[__construct]]></code>
+    </PossiblyUnusedMethod>
+  </file>
+  <file src="src/Service/Property/FacetsService.php">
+    <PossiblyUnusedMethod>
+      <code><![CDATA[__construct]]></code>
+    </PossiblyUnusedMethod>
+  </file>
+  <file src="src/Service/Property/PropertyCatalogService.php">
+    <PossiblyUnusedMethod>
+      <code><![CDATA[__construct]]></code>
+    </PossiblyUnusedMethod>
+  </file>
+  <file src="src/Service/Property/PropertyDetailService.php">
+    <PossiblyUnusedMethod>
+      <code><![CDATA[__construct]]></code>
+    </PossiblyUnusedMethod>
+  </file>
+  <file src="src/Service/Property/SimilarPropertiesService.php">
+    <PossiblyUnusedMethod>
+      <code><![CDATA[__construct]]></code>
+    </PossiblyUnusedMethod>
+  </file>
+</files>

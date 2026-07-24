@@ -1,0 +1,102 @@
+/**
+ * A7 B2B commercial rent — restrained editorial product palette (OKLCH).
+ * Mood: a broker's desk in a bright, contemporary business centre.
+ */
+:root {
+  color-scheme: light;
+
+  --color-bg: oklch(1 0 0);
+  --color-surface: oklch(0.97 0 0);
+  --color-surface-raised: oklch(1 0 0);
+  --color-ink: oklch(0.16 0.01 250);
+  --color-ink-secondary: oklch(0.34 0.008 250);
+  --color-muted: oklch(0.5 0.006 250);
+  --color-border: oklch(0.88 0.003 250);
+  --color-border-strong: oklch(0.7 0.006 250);
+
+  --color-primary: oklch(0.16 0.01 250);
+  --color-primary-hover: oklch(0.28 0.012 250);
+  --color-primary-active: oklch(0.1 0.01 250);
+  --color-on-primary: oklch(0.99 0 0);
+  --color-focus: oklch(0.3 0.012 250);
+
+  --color-accent: oklch(0.16 0.01 250);
+  --color-accent-muted: oklch(0.93 0.003 250);
+
+  --color-success: oklch(0.45 0.1 155);
+  --color-success-bg: oklch(0.96 0.03 155);
+  --color-error: oklch(0.48 0.14 25);
+  --color-error-bg: oklch(0.96 0.03 25);
+  --color-warning: oklch(0.55 0.12 75);
+  --color-disabled: oklch(0.7 0.012 250);
+  --color-disabled-bg: oklch(0.93 0.006 250);
+
+  --font-sans: 'Onest', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --text-xs: 0.75rem;
+  --text-2xs: 0.6875rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 2rem;
+  --text-hero: 2.625rem;
+  --text-display: 3.5rem;
+
+  --leading-tight: 1.15;
+  --leading-normal: 1.55;
+  --leading-relaxed: 1.65;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-pill: 0;
+
+  --shadow-sm: 0 1px 2px oklch(0.25 0.02 250 / 0.06);
+  --shadow-md: 0 12px 32px oklch(0.19 0.025 250 / 0.1);
+  --shadow-card: 0 2px 10px oklch(0.25 0.02 250 / 0.05);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+  --duration-fast: 140ms;
+  --duration-normal: 220ms;
+  --duration-slow: 320ms;
+  --focus-ring: 0 0 0 3px oklch(0.16 0.01 250 / 0.18);
+
+  --container: min(74rem, 100% - 2rem);
+  --container-wide: min(82rem, 100% - 2rem);
+  --grid-gap: 1rem;
+  --header-h: 4rem;
+
+  --z-sticky: 100;
+  --z-dropdown: 200;
+  --z-modal-backdrop: 400;
+  --z-modal: 410;
+  --z-fab: 300;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --text-2xl: 1.75rem;
+    --text-3xl: 2.25rem;
+    --text-hero: 3.75rem;
+    --text-display: 5.5rem;
+    --container: min(74rem, 100% - 3rem);
+    --container-wide: min(82rem, 100% - 3rem);
+  }
+}
