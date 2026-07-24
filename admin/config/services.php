@@ -35,4 +35,8 @@ return [
         ],
     ],
 
+    'geocoder' => [
+        'url' => env('GEOCODER_URL', 'https://nominatim.openstreetmap.org'),
+    ],
+
 ];

@@ -75,11 +75,23 @@ patch_laravel_env() {
   [[ -f "$f" ]] || return 0
   sed -i 's/^DB_CONNECTION=.*/DB_CONNECTION=pgsql/' "$f" 2>/dev/null || \
     sed -i '' 's/^DB_CONNECTION=.*/DB_CONNECTION=pgsql/' "$f"
-  sed -i "s/^DB_HOST=.*/DB_HOST=postgres/" "$f" 2>/dev/null || sed -i '' "s/^DB_HOST=.*/DB_HOST=postgres/" "$f"
-  sed -i "s/^DB_PORT=.*/DB_PORT=5432/" "$f" 2>/dev/null || sed -i '' "s/^DB_PORT=.*/DB_PORT=5432/" "$f"
-  sed -i "s/^DB_DATABASE=.*/DB_DATABASE=${PG_DB}/" "$f" 2>/dev/null || sed -i '' "s/^DB_DATABASE=.*/DB_DATABASE=${PG_DB}/" "$f"
-  sed -i "s/^DB_USERNAME=.*/DB_USERNAME=${PG_USER}/" "$f" 2>/dev/null || sed -i '' "s/^DB_USERNAME=.*/DB_USERNAME=${PG_USER}/" "$f"
-  sed -i "s/^DB_PASSWORD=.*/DB_PASSWORD=${PG_PASS}/" "$f" 2>/dev/null || sed -i '' "s/^DB_PASSWORD=.*/DB_PASSWORD=${PG_PASS}/" "$f"
+  for key in DB_HOST DB_PORT DB_DATABASE DB_USERNAME DB_PASSWORD; do
+    local val
+    case "$key" in
+      DB_HOST) val=postgres ;;
+      DB_PORT) val=5432 ;;
+      DB_DATABASE) val="${PG_DB}" ;;
+      DB_USERNAME) val="${PG_USER}" ;;
+      DB_PASSWORD) val="${PG_PASS}" ;;
+    esac
+    if grep -q "^${key}=" "$f"; then
+      sed -i "s|^${key}=.*|${key}=${val}|" "$f" 2>/dev/null || sed -i '' "s|^${key}=.*|${key}=${val}|" "$f"
+    elif grep -q "^# ${key}=" "$f"; then
+      sed -i "s|^# ${key}=.*|${key}=${val}|" "$f" 2>/dev/null || sed -i '' "s|^# ${key}=.*|${key}=${val}|" "$f"
+    else
+      echo "${key}=${val}" >> "$f"
+    fi
+  done
   grep -q '^REDIS_HOST=' "$f" && sed -i 's/^REDIS_HOST=.*/REDIS_HOST=redis/' "$f" || echo 'REDIS_HOST=redis' >> "$f"
   grep -q '^MAIL_HOST=' "$f" && sed -i 's/^MAIL_HOST=.*/MAIL_HOST=mailpit/' "$f" || echo 'MAIL_HOST=mailpit' >> "$f"
   grep -q '^MAIL_PORT=' "$f" && sed -i 's/^MAIL_PORT=.*/MAIL_PORT=1025/' "$f" || echo 'MAIL_PORT=1025' >> "$f"

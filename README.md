@@ -30,10 +30,14 @@ cp .env.example .env
 ### Быстрый старт
 
 ```bash
-# без make: ./scripts/init-projects.sh && docker compose --env-file .env up -d
 cp .env.example .env
-make init   # или: ./scripts/init-projects.sh && docker compose up -d
+./app.sh init        # первый раз: приложения + docker
+./app.sh up          # поднять backend
+./app.sh up-dev      # backend + Vite
+./app.sh down        # остановить всё
 ```
+
+Справка: `./app.sh help`
 
 Добавьте в `/etc/hosts`:
 
@@ -48,16 +52,18 @@ make init   # или: ./scripts/init-projects.sh && docker compose up -d
 | http://localhost:15173 | Фронт в dev-режиме (`make up-dev`) |
 | http://localhost:18025 | Почта (Mailpit) |
 
-### Команды
+### Команды (`./app.sh`)
 
-```bash
-make up          # nginx + php + postgres + redis + mailpit
-make up-dev      # + Vite (profile frontend-dev)
-make down
-make shell-php   # shell в PHP-контейнере
-make shell-db    # psql
-make init-apps   # только переустановка приложений (если папки пустые)
-```
+| Команда | Действие |
+|---------|----------|
+| `./app.sh up` | nginx, php, postgres, redis, mailpit |
+| `./app.sh up-dev` | то же + Vite |
+| `./app.sh down` | остановить весь стек |
+| `./app.sh status` | статус контейнеров |
+| `./app.sh logs` | логи |
+| `./app.sh init` | первичная установка |
+
+Альтернатива: `make up` / `make down` (если установлен make).
 
 ## Структура
 
@@ -92,6 +98,7 @@ scripts/    — init-projects.sh
 
 ## Документация проекта
 
+- [Backend (API + админка)](docs/BACKEND.md)
 - [ТЗ](KP_TZ_domain_business.md)
 - [КП](KP_commercial_proposal_domain_business.md)
 - [Договор / план](Dogovor_razrabotka_portal_MVP.md)

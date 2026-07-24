@@ -7,6 +7,7 @@
 # Put parameters here that don't need to change on each machine where the app is deployed
 # https://symfony.com/doc/current/best_practices.html#use-parameters-for-application-configuration
 parameters:
+    lead_notification_emails: '%env(csv:LEAD_NOTIFICATION_EMAILS)%'
 
 services:
     # default configuration for services in *this* file
@@ -18,6 +19,24 @@ services:
     # this creates a service per class whose id is the fully-qualified class name
     App\:
         resource: '../src/'
+
+    App\Infrastructure\Cache\ApiCacheService:
+        arguments:
+            $redisUrl: '%env(REDIS_URL)%'
+
+    App\MessageHandler\SendLeadEmailMessageHandler:
+        arguments:
+            $leadNotificationEmails: '%lead_notification_emails%'
+
+    App\EventSubscriber\ApiRateLimitSubscriber:
+        arguments:
+            $apiReadLimiter: '@limiter.api_read'
+            $apiLeadsLimiter: '@limiter.api_leads'
+
+    App\Controller\Api\HealthController:
+        arguments:
+            $redisUrl: '%env(REDIS_URL)%'
+            $asyncReceiver: '@messenger.transport.async'
 
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones

@@ -5,6 +5,24 @@ framework:
     # Note that the session will be started ONLY if you read or write from it.
     session: true
 
+    rate_limiter:
+        api_read:
+            policy: fixed_window
+            limit: 60
+            interval: '1 minute'
+            cache_pool: cache.app
+        api_leads:
+            policy: fixed_window
+            limit: 5
+            interval: '1 minute'
+            cache_pool: cache.app
+
+    serializer:
+        enabled: true
+
+    validation:
+        enabled: true
+
     #esi: true
     #fragments: true
 

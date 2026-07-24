@@ -10,7 +10,21 @@
         "doctrine/doctrine-bundle": "^2.18",
         "doctrine/doctrine-migrations-bundle": "^3.7",
         "doctrine/orm": "^3.6",
+        "nelmio/cors-bundle": "^2.5",
+        "phpdocumentor/reflection-docblock": "^5.6",
+        "symfony/cache": "7.4.*",
         "symfony/console": "7.4.*",
+        "symfony/http-client": "7.4.*",
+        "symfony/mailer": "7.4.*",
+        "symfony/messenger": "7.4.*",
+        "symfony/monolog-bundle": "^3.10",
+        "symfony/property-access": "7.4.*",
+        "symfony/property-info": "7.4.*",
+        "symfony/rate-limiter": "7.4.*",
+        "symfony/redis-messenger": "7.4.*",
+        "symfony/serializer": "7.4.*",
+        "symfony/uid": "7.4.*",
+        "symfony/validator": "7.4.*",
         "symfony/dotenv": "7.4.*",
         "symfony/flex": "^2",
         "symfony/framework-bundle": "7.4.*",
@@ -57,15 +71,26 @@
         ],
         "post-update-cmd": [
             "@auto-scripts"
-        ]
+        ],
+        "cs:fix": "php-cs-fixer fix --allow-risky=yes",
+        "psalm": "psalm --no-progress",
+        "test": "php bin/phpunit"
     },
     "conflict": {
         "symfony/symfony": "*"
+    },
+    "suggest": {
+        "ext-redis": "Redis cache (cache.adapter.redis), shared a7: keys, and messenger transport"
     },
     "extra": {
         "symfony": {
             "allow-contrib": false,
             "require": "7.4.*"
         }
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.80",
+        "phpunit/phpunit": "^11.5",
+        "vimeo/psalm": "^6.0"
     }
 }

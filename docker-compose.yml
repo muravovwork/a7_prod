@@ -25,12 +25,15 @@ services:
     build:
       context: ./docker/php
       dockerfile: Dockerfile
+    image: a7_prod-php
     container_name: a7_prod_php
     volumes:
       - ./admin:/var/www/admin
       - ./api:/var/www/api
     environment:
       APP_ENV: local
+      REDIS_HOST: redis
+      DB_HOST: postgres
     depends_on:
       postgres:
         condition: service_healthy
@@ -81,6 +84,34 @@ services:
       - a7_net
     restart: unless-stopped
 
+  messenger:
+    image: a7_prod-php
+    container_name: a7_prod_messenger
+    command: php /var/www/api/bin/console messenger:consume async --time-limit=3600 -vv
+    volumes:
+      - ./admin:/var/www/admin
+      - ./api:/var/www/api
+    depends_on:
+      - php
+      - redis
+    networks:
+      - a7_net
+    restart: unless-stopped
+
+  queue:
+    image: a7_prod-php
+    container_name: a7_prod_queue
+    command: php /var/www/admin/artisan queue:work redis --sleep=3 --tries=3 --max-time=3600
+    volumes:
+      - ./admin:/var/www/admin
+      - ./api:/var/www/api
+    depends_on:
+      - php
+      - redis
+    networks:
+      - a7_net
+    restart: unless-stopped
+
   node:
     image: node:22-alpine
     container_name: a7_prod_node
@@ -92,7 +123,7 @@ services:
       - ./frontend:/app
       - a7_node_modules:/app/node_modules
     environment:
-      VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://api.a7.local:18080}
+      VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://api.a7.local:18080/api}
     networks:
       - a7_net
     profiles:
