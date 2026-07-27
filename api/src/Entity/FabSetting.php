@@ -24,6 +24,18 @@ class FabSetting
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $subtitle = null;
 
+    #[ORM\Column(length: 500, nullable: true)]
+    private ?string $message = null;
+
+    #[ORM\Column(length: 64, nullable: true)]
+    private ?string $phone = null;
+
+    #[ORM\Column(name: 'whatsapp_url', length: 500, nullable: true)]
+    private ?string $whatsappUrl = null;
+
+    #[ORM\Column(name: 'telegram_url', length: 500, nullable: true)]
+    private ?string $telegramUrl = null;
+
     #[ORM\Column(name: 'is_visible')]
     private bool $isVisible = false;
 
@@ -51,6 +63,26 @@ class FabSetting
     public function getSubtitle(): ?string
     {
         return $this->subtitle;
+    }
+
+    public function getMessage(): ?string
+    {
+        return $this->message;
+    }
+
+    public function getPhone(): ?string
+    {
+        return $this->phone;
+    }
+
+    public function getWhatsappUrl(): ?string
+    {
+        return $this->whatsappUrl;
+    }
+
+    public function getTelegramUrl(): ?string
+    {
+        return $this->telegramUrl;
     }
 
     public function isVisible(): bool

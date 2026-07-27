@@ -25,30 +25,25 @@ final readonly class FacetsService
             $conn = $this->propertyRepository->createPublishedQueryBuilder($now)->getEntityManager()->getConnection();
 
             $cities = $conn->fetchFirstColumn(
-                'SELECT DISTINCT city FROM properties WHERE published_at IS NOT NULL AND published_at <= :now ORDER BY city',
-                ['now' => $now->format('Y-m-d H:i:s')],
+                'SELECT DISTINCT city FROM properties WHERE published_at IS NOT NULL AND published_at <= :now AND property_type = :type ORDER BY city',
+                ['now' => $now->format('Y-m-d H:i:s'), 'type' => 'retail'],
             );
             $districts = $conn->fetchFirstColumn(
-                'SELECT DISTINCT district FROM properties WHERE published_at IS NOT NULL AND published_at <= :now ORDER BY district',
-                ['now' => $now->format('Y-m-d H:i:s')],
-            );
-            $types = $conn->fetchFirstColumn(
-                'SELECT DISTINCT property_type FROM properties WHERE published_at IS NOT NULL AND published_at <= :now ORDER BY property_type',
-                ['now' => $now->format('Y-m-d H:i:s')],
+                'SELECT DISTINCT district FROM properties WHERE published_at IS NOT NULL AND published_at <= :now AND property_type = :type ORDER BY district',
+                ['now' => $now->format('Y-m-d H:i:s'), 'type' => 'retail'],
             );
             $areaBounds = $conn->fetchAssociative(
-                'SELECT MIN(area_m2) AS min_area, MAX(area_m2) AS max_area FROM properties WHERE published_at IS NOT NULL AND published_at <= :now',
-                ['now' => $now->format('Y-m-d H:i:s')],
+                'SELECT MIN(area_m2) AS min_area, MAX(area_m2) AS max_area FROM properties WHERE published_at IS NOT NULL AND published_at <= :now AND property_type = :type',
+                ['now' => $now->format('Y-m-d H:i:s'), 'type' => 'retail'],
             );
             $rentBounds = $conn->fetchAssociative(
-                'SELECT MIN(rent_monthly) AS min_rent, MAX(rent_monthly) AS max_rent FROM properties WHERE published_at IS NOT NULL AND published_at <= :now AND rent_monthly IS NOT NULL',
-                ['now' => $now->format('Y-m-d H:i:s')],
+                'SELECT MIN(rent_monthly) AS min_rent, MAX(rent_monthly) AS max_rent FROM properties WHERE published_at IS NOT NULL AND published_at <= :now AND rent_monthly IS NOT NULL AND property_type = :type',
+                ['now' => $now->format('Y-m-d H:i:s'), 'type' => 'retail'],
             );
 
             return [
                 'cities' => $cities,
                 'districts' => $districts,
-                'property_types' => $types,
                 'area' => [
                     'min' => isset($areaBounds['min_area']) ? (float) $areaBounds['min_area'] : null,
                     'max' => isset($areaBounds['max_area']) ? (float) $areaBounds['max_area'] : null,

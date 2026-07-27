@@ -1,0 +1,190 @@
+/**
+ * A7 admin branding overrides (no Vite required).
+ */
+@font-face {
+    font-family: 'Onest';
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url('https://cdn.jsdelivr.net/fontsource/fonts/onest@latest/latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'IBM Plex Mono';
+    font-style: normal;
+    font-weight: 400 500;
+    font-display: swap;
+    src: url('https://cdn.jsdelivr.net/fontsource/fonts/ibm-plex-mono@latest/latin-400-normal.woff2') format('woff2');
+}
+
+:root {
+    --a7-bg: #ffffff;
+    --a7-surface: #f7f7f7;
+    --a7-ink: #10181f;
+    --a7-border: #e0e1e2;
+    --a7-focus: rgb(16 24 31 / 18%);
+}
+
+.fi-body {
+    background: var(--a7-bg);
+    color: var(--a7-ink);
+    font-family: 'Onest', system-ui, sans-serif;
+}
+
+.fi-sidebar,
+.fi-topbar {
+    background: var(--a7-surface);
+    border-color: var(--a7-border);
+}
+
+.fi-sidebar-header {
+    border-bottom: 1px solid var(--a7-border);
+}
+
+.fi-btn,
+.fi-input,
+.fi-select-input,
+.fi-badge,
+.fi-section,
+.fi-modal-window,
+.fi-dropdown-panel,
+.fi-simple-main {
+    border-radius: 0 !important;
+}
+
+.fi-btn.fi-color-primary {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.fi-simple-main {
+    border: 1px solid var(--a7-border);
+    box-shadow: 0 12px 32px rgb(16 24 31 / 10%);
+}
+
+.fi-input:focus,
+.fi-select-input:focus,
+.fi-btn:focus-visible {
+    box-shadow: 0 0 0 3px var(--a7-focus);
+}
+
+/* Dashboard section shortcuts */
+.a7-dash {
+    margin-top: 0.25rem;
+}
+
+.a7-dash__intro {
+    margin-bottom: 1rem;
+}
+
+.a7-dash__title {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--a7-ink);
+}
+
+.a7-dash__subtitle {
+    margin: 0.25rem 0 0;
+    font-size: 0.875rem;
+    color: #57616a;
+}
+
+.a7-dash__grid {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+@media (min-width: 640px) {
+    .a7-dash__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1024px) {
+    .a7-dash__grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.a7-dash-card {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 0.875rem;
+    min-height: 5.5rem;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--a7-border);
+    background: #fff;
+    color: inherit;
+    text-decoration: none;
+    transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+}
+
+.a7-dash-card:hover {
+    border-color: var(--a7-ink);
+    background: var(--a7-surface);
+}
+
+.a7-dash-card:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--a7-focus);
+}
+
+.a7-dash-card__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--a7-border);
+    background: var(--a7-surface);
+    color: var(--a7-ink);
+}
+
+.a7-dash-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 0;
+}
+
+.a7-dash-card__label {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--a7-ink);
+}
+
+.a7-dash-card__desc {
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    color: #57616a;
+}
+
+.a7-dash-card__count {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 1.35rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--a7-ink);
+    line-height: 1;
+}
+
+.a7-dash-card__count--muted {
+    font-size: 1.25rem;
+    color: #7f8892;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}

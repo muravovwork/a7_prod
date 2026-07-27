@@ -32,7 +32,7 @@ class UserResource extends Resource
                     ->label('Имя')
                     ->required(),
                 Forms\Components\TextInput::make('email')
-                    ->label('Email')
+                    ->label('Эл. почта')
                     ->email()
                     ->required()
                     ->unique(ignoreRecord: true),
@@ -57,11 +57,13 @@ class UserResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\TextColumn::make('name')->label('Имя')->searchable(),
-                Tables\Columns\TextColumn::make('email')->label('Email')->searchable(),
+                Tables\Columns\TextColumn::make('email')->label('Эл. почта')->searchable(),
                 Tables\Columns\TextColumn::make('role')
                     ->label('Роль')
                     ->formatStateUsing(fn (UserRole $state): string => $state->label()),
             ])
+            ->emptyStateHeading('Нет пользователей')
+            ->emptyStateDescription('Создайте учётную запись сотрудника.')
             ->actions([
                 Tables\Actions\EditAction::make(),
                 Tables\Actions\DeleteAction::make(),

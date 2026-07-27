@@ -29,7 +29,7 @@ class PageResource extends Resource
         return $form
             ->schema([
                 Forms\Components\TextInput::make('slug')
-                    ->label('Slug')
+                    ->label('Адрес страницы (slug)')
                     ->required()
                     ->unique(ignoreRecord: true)
                     ->disabled(fn (?Page $record) => $record !== null),
@@ -37,9 +37,9 @@ class PageResource extends Resource
                     ->label('Заголовок')
                     ->required(),
                 Forms\Components\TextInput::make('seo_title')
-                    ->label('SEO title'),
+                    ->label('SEO-заголовок'),
                 Forms\Components\Textarea::make('seo_description')
-                    ->label('SEO description')
+                    ->label('SEO-описание')
                     ->rows(2),
                 Forms\Components\RichEditor::make('content')
                     ->label('Контент')
@@ -53,11 +53,13 @@ class PageResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\TextColumn::make('title')->label('Заголовок'),
-                Tables\Columns\TextColumn::make('slug')->label('Slug'),
+                Tables\Columns\TextColumn::make('slug')->label('Адрес (slug)'),
                 Tables\Columns\TextColumn::make('updated_at')
                     ->label('Обновлена')
                     ->dateTime('d.m.Y H:i'),
             ])
+            ->emptyStateHeading('Нет страниц')
+            ->emptyStateDescription('Страницы появятся после наполнения сайта.')
             ->actions([
                 Tables\Actions\EditAction::make(),
             ])

@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import type { CatalogFilters } from '@/types/property'
 import type { Facets } from '@/types/facets'
 import AppButton from '@/components/ui/AppButton.vue'
+import RangeFilterField from '@/components/ui/RangeFilterField.vue'
 
 const filters = defineModel<CatalogFilters>({ required: true })
 
@@ -25,7 +26,7 @@ const districtsForCity = computed(() => {
 </script>
 
 <template>
-  <form class="filters" @submit.prevent="emit('apply')">
+  <form class="filters" novalidate @submit.prevent="emit('apply')">
     <div v-if="showStreet" class="field">
       <label class="field__label" for="filter-street">Улица</label>
       <input
@@ -56,77 +57,23 @@ const districtsForCity = computed(() => {
       </select>
     </div>
 
-    <div class="field">
-      <label class="field__label" for="filter-type">Тип помещения</label>
-      <select id="filter-type" v-model="filters.property_type" class="field__input">
-        <option value="">Все типы</option>
-        <option v-for="t in facets?.property_types ?? []" :key="t" :value="t">
-          {{ t }}
-        </option>
-      </select>
-    </div>
+    <RangeFilterField
+      v-model:min="filters.area_min"
+      v-model:max="filters.area_max"
+      label="Площадь, м²"
+      :bound-min="areaMinBound"
+      :bound-max="areaMaxBound"
+      :step="10"
+    />
 
-    <fieldset class="field field--range">
-      <legend class="field__label">Площадь, м²</legend>
-      <div class="field__range-inputs">
-        <input
-          v-model.number="filters.area_min"
-          type="number"
-          class="field__input"
-          :min="areaMinBound"
-          :max="areaMaxBound"
-          placeholder="от"
-        />
-        <span aria-hidden="true">—</span>
-        <input
-          v-model.number="filters.area_max"
-          type="number"
-          class="field__input"
-          :min="areaMinBound"
-          :max="areaMaxBound"
-          placeholder="до"
-        />
-      </div>
-      <input
-        v-model.number="filters.area_min"
-        type="range"
-        class="field__slider"
-        :min="areaMinBound"
-        :max="areaMaxBound"
-        step="10"
-      />
-      <input
-        v-model.number="filters.area_max"
-        type="range"
-        class="field__slider"
-        :min="areaMinBound"
-        :max="areaMaxBound"
-        step="10"
-      />
-    </fieldset>
-
-    <fieldset class="field field--range">
-      <legend class="field__label">Аренда, ₽/мес.</legend>
-      <div class="field__range-inputs">
-        <input
-          v-model.number="filters.rent_min"
-          type="number"
-          class="field__input"
-          :min="rentMinBound"
-          :max="rentMaxBound"
-          placeholder="от"
-        />
-        <span aria-hidden="true">—</span>
-        <input
-          v-model.number="filters.rent_max"
-          type="number"
-          class="field__input"
-          :min="rentMinBound"
-          :max="rentMaxBound"
-          placeholder="до"
-        />
-      </div>
-    </fieldset>
+    <RangeFilterField
+      v-model:min="filters.rent_min"
+      v-model:max="filters.rent_max"
+      label="Цена, ₽/мес."
+      :bound-min="rentMinBound"
+      :bound-max="rentMaxBound"
+      :step="1000"
+    />
 
     <AppButton type="submit" block>Применить</AppButton>
   </form>
@@ -158,29 +105,15 @@ const districtsForCity = computed(() => {
   min-height: 2.75rem;
   padding: var(--space-2) var(--space-3);
   border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-md);
+  border-radius: 0;
   font: inherit;
   background: var(--color-bg);
   color: var(--color-ink);
 }
 
 .field__input:focus {
-  border-color: var(--color-primary);
+  border-color: var(--color-ink);
   outline: none;
   box-shadow: var(--focus-ring);
-}
-
-.field__range-inputs {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  gap: var(--space-2);
-  align-items: center;
-  margin-bottom: var(--space-2);
-}
-
-.field__slider {
-  width: 100%;
-  margin-top: var(--space-2);
-  accent-color: var(--color-primary);
 }
 </style>

@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'a7-runtime-v1'
+const CACHE_VERSION = 'a7-runtime-v2'
 const MEDIA_PATTERN = /\/storage\//
 const API_PATTERN = /\/api\//
 
@@ -28,13 +28,14 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url)
 
-  if (MEDIA_PATTERN.test(url.pathname)) {
-    event.respondWith(cacheFirst(request))
+  // Catalog/facets/main-page change after admin edits — never serve stale API.
+  if (API_PATTERN.test(url.pathname) || API_PATTERN.test(url.href)) {
+    event.respondWith(fetch(request))
     return
   }
 
-  if (API_PATTERN.test(url.pathname)) {
-    event.respondWith(staleWhileRevalidate(request))
+  if (MEDIA_PATTERN.test(url.pathname)) {
+    event.respondWith(cacheFirst(request))
   }
 })
 
@@ -48,19 +49,4 @@ async function cacheFirst(request) {
     cache.put(request, response.clone())
   }
   return response
-}
-
-async function staleWhileRevalidate(request) {
-  const cache = await caches.open(CACHE_VERSION)
-  const cached = await cache.match(request)
-  const network = fetch(request)
-    .then((response) => {
-      if (response.ok || response.type === 'opaque') {
-        cache.put(request, response.clone())
-      }
-      return response
-    })
-    .catch(() => cached)
-
-  return cached ?? network
 }

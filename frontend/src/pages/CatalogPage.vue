@@ -57,7 +57,6 @@ const activeFilters = computed(() =>
   [
     filters.value.city,
     filters.value.district,
-    filters.value.property_type,
     filters.value.area_min ? `от ${filters.value.area_min} м²` : '',
     filters.value.area_max ? `до ${filters.value.area_max} м²` : '',
     filters.value.rent_min ? `от ${filters.value.rent_min} ₽/мес.` : '',

@@ -3,10 +3,14 @@ import { onMounted, onUnmounted } from 'vue'
 
 const open = defineModel<boolean>('open', { default: false })
 
-defineProps<{
-  title: string
-  labelledBy?: string
-}>()
+withDefaults(
+  defineProps<{
+    title: string
+    labelledBy?: string
+    size?: 'md' | 'lg' | 'xl'
+  }>(),
+  { size: 'md' },
+)
 
 function onBackdrop(e: MouseEvent) {
   if (e.target === e.currentTarget) {
@@ -35,6 +39,7 @@ onUnmounted(() => document.removeEventListener('keydown', onKeydown))
       >
         <div
           class="modal-panel"
+          :class="`modal-panel--${size}`"
           role="dialog"
           aria-modal="true"
           :aria-labelledby="labelledBy ?? 'modal-title'"
@@ -82,6 +87,16 @@ onUnmounted(() => document.removeEventListener('keydown', onKeydown))
   background: var(--color-bg);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
+}
+
+.modal-panel--lg {
+  width: min(48rem, 100%);
+  max-height: min(92dvh, 900px);
+}
+
+.modal-panel--xl {
+  width: min(64rem, 100%);
+  max-height: min(94dvh, 960px);
 }
 
 .modal-header {

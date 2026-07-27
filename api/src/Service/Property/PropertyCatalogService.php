@@ -47,9 +47,6 @@ final readonly class PropertyCatalogService
         if ($district = $filters['district'] ?? null) {
             $qb->andWhere('p.district = :district')->setParameter('district', $district);
         }
-        if ($type = $filters['property_type'] ?? null) {
-            $qb->andWhere('p.propertyType = :type')->setParameter('type', $type);
-        }
         if (isset($filters['area_min'])) {
             $qb->andWhere('p.areaM2 >= :areaMin')->setParameter('areaMin', (string) $filters['area_min']);
         }

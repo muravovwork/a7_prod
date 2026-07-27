@@ -10,7 +10,7 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             DemoSeeder::class,
-            NizhnyNovgorodPropertySeeder::class,
+            RegionalRetailPropertySeeder::class,
             NizhnyNovgorodNewsSeeder::class,
         ]);
     }

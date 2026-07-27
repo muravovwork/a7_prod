@@ -20,6 +20,10 @@ class FabSetting extends Model
         'photo_path',
         'name',
         'subtitle',
+        'message',
+        'phone',
+        'whatsapp_url',
+        'telegram_url',
         'is_visible',
     ];
 

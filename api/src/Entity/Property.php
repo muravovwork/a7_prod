@@ -38,7 +38,7 @@ class Property
     private string $district = '';
 
     #[ORM\Column(name: 'property_type', length: 100)]
-    private string $propertyType = '';
+    private string $propertyType = 'retail';
 
     #[ORM\Column(name: 'area_m2', type: Types::DECIMAL, precision: 10, scale: 2)]
     private string $areaM2 = '0';
@@ -51,6 +51,12 @@ class Property
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $description = null;
+
+    #[ORM\Column(name: 'floor_plan_path', length: 255, nullable: true)]
+    private ?string $floorPlanPath = null;
+
+    #[ORM\Column(name: 'presentation_path', length: 255, nullable: true)]
+    private ?string $presentationPath = null;
 
     /** @var array<string, mixed>|null */
     #[ORM\Column(type: Types::JSON, nullable: true)]
@@ -153,6 +159,16 @@ class Property
     public function getDescription(): ?string
     {
         return $this->description;
+    }
+
+    public function getFloorPlanPath(): ?string
+    {
+        return $this->floorPlanPath;
+    }
+
+    public function getPresentationPath(): ?string
+    {
+        return $this->presentationPath;
     }
 
     /** @return array<string, mixed>|null */

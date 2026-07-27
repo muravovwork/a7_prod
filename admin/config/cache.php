@@ -105,4 +105,17 @@ return [
 
     'prefix' => env('CACHE_PREFIX', Str::slug(env('APP_NAME', 'laravel'), '_').'_cache_'),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Cross-application API cache invalidation (HTTP purge)
+    |--------------------------------------------------------------------------
+    |
+    | Filament posts to Symfony POST /api/internal/cache/invalidate.
+    | Shared hosting can disable it and rely on the API filesystem cache TTL.
+    |
+    */
+    'api_cache_invalidation_enabled' => env('API_CACHE_INVALIDATION_ENABLED', true),
+    'api_cache_purge_url' => env('API_CACHE_PURGE_URL', ''),
+    'api_cache_purge_token' => env('API_CACHE_PURGE_TOKEN', ''),
+
 ];

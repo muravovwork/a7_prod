@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import AppButton from '@/components/ui/AppButton.vue'
+import RangeFilterField from '@/components/ui/RangeFilterField.vue'
 import type { CatalogFilters } from '@/types/property'
 import type { Facets } from '@/types/facets'
 
@@ -16,6 +17,7 @@ const areaMinBound = computed(() => props.facets?.area.min ?? 0)
 const areaMaxBound = computed(() => props.facets?.area.max ?? 10000)
 const rentMinBound = computed(() => props.facets?.rent.min ?? 0)
 const rentMaxBound = computed(() => props.facets?.rent.max ?? 10000000)
+
 const invalidAreaRange = computed(
   () =>
     filters.value.area_min != null &&
@@ -23,15 +25,24 @@ const invalidAreaRange = computed(
     filters.value.area_min > filters.value.area_max,
 )
 
+const invalidRentRange = computed(
+  () =>
+    filters.value.rent_min != null &&
+    filters.value.rent_max != null &&
+    filters.value.rent_min > filters.value.rent_max,
+)
+
+const invalidRange = computed(() => invalidAreaRange.value || invalidRentRange.value)
+
 function apply() {
-  if (!invalidAreaRange.value) {
+  if (!invalidRange.value) {
     emit('apply')
   }
 }
 </script>
 
 <template>
-  <form class="search-bar" @submit.prevent="apply">
+  <form class="search-bar" novalidate @submit.prevent="apply">
     <div class="search-bar__row search-bar__row--main">
       <label class="search-field search-field--grow">
         <span class="search-field__label">Улица</span>
@@ -57,69 +68,32 @@ function apply() {
           <option v-for="d in facets?.districts ?? []" :key="d" :value="d">{{ d }}</option>
         </select>
       </label>
-      <label class="search-field">
-        <span class="search-field__label">Тип</span>
-        <select v-model="filters.property_type" class="search-field__input">
-          <option value="">Все</option>
-          <option v-for="t in facets?.property_types ?? []" :key="t" :value="t">{{ t }}</option>
-        </select>
-      </label>
     </div>
 
-    <div class="search-bar__row search-bar__row--bottom">
-      <label class="search-field">
-        <span class="search-field__label">Площадь от, м²</span>
-        <input
-          v-model.number="filters.area_min"
-          type="number"
-          class="search-field__input"
-          :min="areaMinBound"
-          :max="areaMaxBound"
-          placeholder="от"
-          :aria-invalid="invalidAreaRange || undefined"
-          aria-describedby="area-range-error"
-        />
-      </label>
-      <label class="search-field">
-        <span class="search-field__label">до, м²</span>
-        <input
-          v-model.number="filters.area_max"
-          type="number"
-          class="search-field__input"
-          :min="areaMinBound"
-          :max="areaMaxBound"
-          placeholder="до"
-          :aria-invalid="invalidAreaRange || undefined"
-          aria-describedby="area-range-error"
-        />
-      </label>
-      <label class="search-field">
-        <span class="search-field__label">Аренда от, ₽/мес.</span>
-        <input
-          v-model.number="filters.rent_min"
-          type="number"
-          class="search-field__input"
-          :min="rentMinBound"
-          :max="rentMaxBound"
-          placeholder="от"
-        />
-      </label>
-      <label class="search-field">
-        <span class="search-field__label">до, ₽/мес.</span>
-        <input
-          v-model.number="filters.rent_max"
-          type="number"
-          class="search-field__input"
-          :min="rentMinBound"
-          :max="rentMaxBound"
-          placeholder="до"
-        />
-      </label>
-      <p v-if="invalidAreaRange" id="area-range-error" class="search-bar__error">
+    <div class="search-bar__row search-bar__row--ranges">
+      <RangeFilterField
+        v-model:min="filters.area_min"
+        v-model:max="filters.area_max"
+        label="Площадь, м²"
+        :bound-min="areaMinBound"
+        :bound-max="areaMaxBound"
+        :step="10"
+        :invalid="invalidAreaRange"
+      />
+      <RangeFilterField
+        v-model:min="filters.rent_min"
+        v-model:max="filters.rent_max"
+        label="Цена, ₽/мес."
+        :bound-min="rentMinBound"
+        :bound-max="rentMaxBound"
+        :step="1000"
+        :invalid="invalidRentRange"
+      />
+      <p v-if="invalidRange" id="range-error" class="search-bar__error">
         Значение «от» не может быть больше значения «до».
       </p>
       <div class="search-bar__submit">
-        <AppButton type="submit" block :disabled="invalidAreaRange">Показать объекты</AppButton>
+        <AppButton type="submit" block :disabled="invalidRange">Показать объекты</AppButton>
       </div>
     </div>
   </form>
@@ -141,8 +115,8 @@ function apply() {
   grid-template-columns: 1fr;
 }
 
-.search-bar__row--bottom {
-  grid-template-columns: 1fr 1fr;
+.search-bar__row--ranges {
+  grid-template-columns: 1fr;
   align-items: end;
 }
 
@@ -184,10 +158,6 @@ function apply() {
   box-shadow: var(--focus-ring);
 }
 
-.search-field__input[aria-invalid='true'] {
-  border-color: var(--color-error);
-}
-
 .search-bar__error {
   grid-column: 1 / -1;
   margin: 0;
@@ -201,19 +171,20 @@ function apply() {
 
 @media (min-width: 768px) {
   .search-bar__row--main {
-    grid-template-columns: 1.4fr repeat(3, minmax(7rem, 1fr));
+    grid-template-columns: 1.6fr repeat(2, minmax(8rem, 1fr));
   }
 
   .search-field--grow {
     grid-column: auto;
   }
 
-  .search-bar__row--bottom {
-    grid-template-columns: repeat(4, minmax(6rem, 8rem)) minmax(11rem, 13rem);
+  .search-bar__row--ranges {
+    grid-template-columns: 1fr 1fr minmax(11rem, 13rem);
   }
 
   .search-bar__submit {
     grid-column: auto;
+    align-self: end;
   }
 }
 </style>

@@ -36,9 +36,10 @@ const heroFilters = ref<CatalogFilters>({
   street: '',
   city: '',
   district: '',
-  property_type: '',
   area_min: undefined,
   area_max: undefined,
+  rent_min: undefined,
+  rent_max: undefined,
 })
 
 const contactSectionId = 'contact-cta'
@@ -46,7 +47,7 @@ const contactSectionId = 'contact-cta'
 usePageSeo({
   title: 'Аренда коммерческой недвижимости',
   description:
-    'Каталог офисов, складов и торговых площадей в аренду. Подбор по локации и площади, сопровождение сделки.',
+    'Каталог торговых площадей в аренду. Подбор по локации и площади, сопровождение сделки.',
   path: '/',
 })
 
@@ -68,6 +69,12 @@ async function load() {
     }
     if (facetsRes.data.area.max != null) {
       heroFilters.value.area_max = facetsRes.data.area.max
+    }
+    if (facetsRes.data.rent.min != null) {
+      heroFilters.value.rent_min = facetsRes.data.rent.min
+    }
+    if (facetsRes.data.rent.max != null) {
+      heroFilters.value.rent_max = facetsRes.data.rent.max
     }
   } catch (e) {
     error.value = e instanceof Error ? e.message : 'Не удалось загрузить главную'
@@ -276,7 +283,7 @@ onMounted(load)
             Подберём площадь под ваш бизнес
           </h2>
           <p>
-            Опишите задачу: локация, метраж, тип помещения. Менеджер свяжется с вами и предложит
+            Опишите задачу: локация, метраж, формат точки. Менеджер свяжется с вами и предложит
             варианты из каталога.
           </p>
           <ul class="landing-cta__contacts">

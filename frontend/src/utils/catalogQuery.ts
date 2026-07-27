@@ -28,15 +28,15 @@ export function parseCatalogFilters(query: LocationQuery): CatalogFilters {
     ? (sortRaw as PropertySort)
     : 'published_at_desc'
 
+  // Empty string (not undefined) so <select v-model> matches option value="".
   return {
-    city: queryValue(query.city),
-    district: queryValue(query.district),
-    property_type: queryValue(query.property_type),
+    city: queryValue(query.city) ?? '',
+    district: queryValue(query.district) ?? '',
     area_min: parseNumber(queryValue(query.area_min)),
     area_max: parseNumber(queryValue(query.area_max)),
     rent_min: parseNumber(queryValue(query.rent_min)),
     rent_max: parseNumber(queryValue(query.rent_max)),
-    street: queryValue(query.street),
+    street: queryValue(query.street) ?? '',
     sort,
     page: parseNumber(queryValue(query.page)) ?? 1,
   }
@@ -45,10 +45,9 @@ export function parseCatalogFilters(query: LocationQuery): CatalogFilters {
 export function catalogFiltersToQuery(
   filters: CatalogFilters,
 ): Record<string, string | number | undefined> {
-  const api: Record<string, string | number | undefined> = {
+  return {
     city: filters.city,
     district: filters.district,
-    property_type: filters.property_type,
     area_min: filters.area_min,
     area_max: filters.area_max,
     rent_min: filters.rent_min,
@@ -56,8 +55,6 @@ export function catalogFiltersToQuery(
     sort: filters.sort ?? 'published_at_desc',
     page: filters.page ?? 1,
   }
-
-  return api
 }
 
 export function catalogFiltersToRouteQuery(
@@ -66,7 +63,6 @@ export function catalogFiltersToRouteQuery(
   const q: Record<string, string> = {}
   if (filters.city) q.city = filters.city
   if (filters.district) q.district = filters.district
-  if (filters.property_type) q.property_type = filters.property_type
   if (filters.area_min !== undefined) q.area_min = String(filters.area_min)
   if (filters.area_max !== undefined) q.area_max = String(filters.area_max)
   if (filters.rent_min !== undefined) q.rent_min = String(filters.rent_min)

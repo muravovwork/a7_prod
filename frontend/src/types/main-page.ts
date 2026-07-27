@@ -16,6 +16,10 @@ export interface ContactWidget {
   photo_path: string
   name: string
   subtitle: string | null
+  message: string | null
+  phone: string | null
+  whatsapp_url: string | null
+  telegram_url: string | null
 }
 
 export interface MainPageData {

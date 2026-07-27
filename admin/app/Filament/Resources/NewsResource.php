@@ -40,7 +40,7 @@ class NewsResource extends Resource
                         }
                     }),
                 Forms\Components\TextInput::make('slug')
-                    ->label('URL (slug)')
+                    ->label('Адрес страницы (slug)')
                     ->required()
                     ->unique(ignoreRecord: true),
                 Forms\Components\FileUpload::make('cover_path')
@@ -55,9 +55,9 @@ class NewsResource extends Resource
                     ->required()
                     ->columnSpanFull(),
                 Forms\Components\TextInput::make('meta_title')
-                    ->label('Meta title'),
+                    ->label('SEO-заголовок'),
                 Forms\Components\Textarea::make('meta_description')
-                    ->label('Meta description')
+                    ->label('SEO-описание')
                     ->rows(2),
             ]);
     }
@@ -82,6 +82,8 @@ class NewsResource extends Resource
                     ->sortable(),
             ])
             ->defaultSort('updated_at', 'desc')
+            ->emptyStateHeading('Нет новостей')
+            ->emptyStateDescription('Создайте первую новость, чтобы начать работу.')
             ->actions([
                 Tables\Actions\EditAction::make(),
                 Tables\Actions\Action::make('publish')

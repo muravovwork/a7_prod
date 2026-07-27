@@ -11,6 +11,9 @@ class EditProperty extends EditRecord
 {
     protected static string $resource = PropertyResource::class;
 
+    /** @var list<string> */
+    protected array $galleryPaths = [];
+
     protected function getHeaderActions(): array
     {
         return [
@@ -33,8 +36,30 @@ class EditProperty extends EditRecord
         ];
     }
 
+    protected function mutateFormDataBeforeFill(array $data): array
+    {
+        $data['gallery'] = $this->record
+            ->images()
+            ->orderBy('sort_order')
+            ->pluck('file_path')
+            ->all();
+
+        return $data;
+    }
+
     protected function mutateFormDataBeforeSave(array $data): array
     {
-        return PropertyResource::geocodeFormData($data);
+        $this->galleryPaths = array_values($data['gallery'] ?? []);
+        unset($data['gallery']);
+
+        return PropertyResource::geocodeFormData([
+            ...$data,
+            'property_type' => 'retail',
+        ]);
+    }
+
+    protected function afterSave(): void
+    {
+        PropertyResource::syncGalleryImages($this->record, $this->galleryPaths);
     }
 }

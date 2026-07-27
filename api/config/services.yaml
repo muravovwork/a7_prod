@@ -8,6 +8,7 @@
 # https://symfony.com/doc/current/best_practices.html#use-parameters-for-application-configuration
 parameters:
     lead_notification_emails: '%env(csv:LEAD_NOTIFICATION_EMAILS)%'
+    cache_purge_token: '%env(default::CACHE_PURGE_TOKEN)%'
 
 services:
     # default configuration for services in *this* file
@@ -22,7 +23,15 @@ services:
 
     App\Infrastructure\Cache\ApiCacheService:
         arguments:
-            $redisUrl: '%env(REDIS_URL)%'
+            $cacheDirectory: '%kernel.cache_dir%/api'
+
+    App\Controller\Api\CacheInvalidateController:
+        arguments:
+            $purgeToken: '%cache_purge_token%'
+
+    App\EventSubscriber\ApiExceptionSubscriber:
+        arguments:
+            $debug: '%kernel.debug%'
 
     App\MessageHandler\SendLeadEmailMessageHandler:
         arguments:
@@ -32,11 +41,6 @@ services:
         arguments:
             $apiReadLimiter: '@limiter.api_read'
             $apiLeadsLimiter: '@limiter.api_leads'
-
-    App\Controller\Api\HealthController:
-        arguments:
-            $redisUrl: '%env(REDIS_URL)%'
-            $asyncReceiver: '@messenger.transport.async'
 
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones

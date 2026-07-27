@@ -4,6 +4,7 @@ namespace App\Filament\Resources;
 
 use App\Filament\Resources\LeadResource\Pages;
 use App\Models\Lead;
+use App\Support\AdminLabels;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Infolists;
@@ -39,12 +40,16 @@ class LeadResource extends Resource
                     ->schema([
                         Infolists\Components\TextEntry::make('name')->label('Имя'),
                         Infolists\Components\TextEntry::make('phone')->label('Телефон'),
-                        Infolists\Components\TextEntry::make('email')->label('Email'),
+                        Infolists\Components\TextEntry::make('email')->label('Эл. почта'),
                         Infolists\Components\TextEntry::make('comment')->label('Комментарий'),
-                        Infolists\Components\TextEntry::make('source')->label('Источник'),
+                        Infolists\Components\TextEntry::make('source')
+                            ->label('Источник')
+                            ->formatStateUsing(fn (?string $state): string => AdminLabels::leadSource($state)),
                         Infolists\Components\TextEntry::make('page_url')->label('Страница'),
                         Infolists\Components\TextEntry::make('property.title')->label('Объект'),
-                        Infolists\Components\TextEntry::make('status')->label('Статус'),
+                        Infolists\Components\TextEntry::make('status')
+                            ->label('Статус')
+                            ->formatStateUsing(fn (?string $state): string => AdminLabels::leadStatus($state)),
                         Infolists\Components\IconEntry::make('consent')->label('Согласие')->boolean(),
                         Infolists\Components\TextEntry::make('created_at')
                             ->label('Создано')
@@ -64,13 +69,21 @@ class LeadResource extends Resource
                     ->sortable(),
                 Tables\Columns\TextColumn::make('name')->label('Имя')->searchable(),
                 Tables\Columns\TextColumn::make('phone')->label('Телефон'),
-                Tables\Columns\TextColumn::make('source')->label('Источник'),
+                Tables\Columns\TextColumn::make('source')
+                    ->label('Источник')
+                    ->formatStateUsing(fn (?string $state): string => AdminLabels::leadSource($state)),
                 Tables\Columns\TextColumn::make('property.title')->label('Объект'),
-                Tables\Columns\TextColumn::make('status')->label('Статус'),
+                Tables\Columns\TextColumn::make('status')
+                    ->label('Статус')
+                    ->formatStateUsing(fn (?string $state): string => AdminLabels::leadStatus($state)),
             ])
             ->defaultSort('created_at', 'desc')
+            ->emptyStateHeading('Нет обращений')
+            ->emptyStateDescription('Обращения с сайта появятся здесь.')
             ->filters([
-                Tables\Filters\SelectFilter::make('source')->label('Источник'),
+                Tables\Filters\SelectFilter::make('source')
+                    ->label('Источник')
+                    ->options(AdminLabels::LEAD_SOURCES),
                 Tables\Filters\Filter::make('created_at')
                     ->form([
                         Forms\Components\DatePicker::make('from')->label('С'),

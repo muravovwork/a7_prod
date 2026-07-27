@@ -38,7 +38,7 @@ final class ApiRateLimitSubscriber implements EventSubscriberInterface
         }
 
         $path = $request->getPathInfo();
-        if ('/api/health' === $path) {
+        if ('/api/health' === $path || '/api/internal/cache/invalidate' === $path) {
             return;
         }
 

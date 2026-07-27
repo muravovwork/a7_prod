@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"/>
+  <title>Техническое задание (ТЗ) — MVP портала аренды коммерческой недвижимости</title>
+  <style>
+@page {
+  size: A4;
+  margin: 18mm 16mm 22mm 16mm;
+  @bottom-center {
+    content: "стр. " counter(page) " из " counter(pages);
+    font-family: "Noto Serif", "DejaVu Serif", "Liberation Serif", Times, serif;
+    font-size: 9pt;
+    color: #444;
+  }
+}
+* { box-sizing: border-box; }
+html, body {
+  font-family: "Noto Serif", "DejaVu Serif", "Liberation Serif", Times, "Times New Roman", serif;
+  font-size: 11pt;
+  line-height: 1.45;
+  color: #111;
+  background: #fff;
+}
+.cover {
+  border: 1.5pt solid #111;
+  padding: 18pt 16pt;
+  margin-bottom: 18pt;
+}
+.cover .kind {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 10pt;
+  margin: 0 0 8pt 0;
+  text-align: center;
+}
+.cover h1 {
+  font-size: 14pt;
+  margin: 0 0 10pt 0;
+  line-height: 1.3;
+  text-align: center;
+}
+.cover .meta {
+  font-size: 10pt;
+  margin: 0;
+  text-align: center;
+}
+h1 { font-size: 14pt; margin: 18pt 0 10pt; page-break-after: avoid; }
+h2 { font-size: 12.5pt; margin: 16pt 0 8pt; page-break-after: avoid; border-bottom: 0.6pt solid #333; padding-bottom: 3pt; }
+h3 { font-size: 11.5pt; margin: 12pt 0 6pt; page-break-after: avoid; }
+h4 { font-size: 11pt; margin: 10pt 0 5pt; page-break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+ul, ol { margin: 6pt 0 10pt 18pt; padding: 0; }
+li { margin: 2pt 0; }
+hr {
+  border: none;
+  border-top: 0.6pt solid #999;
+  margin: 14pt 0;
+}
+strong { font-weight: 700; }
+code, pre {
+  font-family: "Noto Sans Mono", "DejaVu Sans Mono", "Liberation Mono", monospace;
+  font-size: 9.5pt;
+}
+code {
+  background: #f4f4f4;
+  padding: 0 3pt;
+  border: 0.4pt solid #ddd;
+}
+pre {
+  background: #f7f7f7;
+  border: 0.6pt solid #ccc;
+  padding: 8pt;
+  white-space: pre-wrap;
+  page-break-inside: avoid;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8pt 0 12pt;
+  font-size: 9.5pt;
+  page-break-inside: auto;
+}
+th, td {
+  border: 0.6pt solid #333;
+  padding: 4pt 5pt;
+  vertical-align: top;
+  text-align: left;
+}
+th {
+  background: #efefef;
+  font-weight: 700;
+}
+tr { page-break-inside: avoid; }
+blockquote {
+  margin: 8pt 0;
+  padding: 4pt 10pt;
+  border-left: 2pt solid #666;
+  color: #222;
+  font-size: 10pt;
+}
+.stamp-note {
+  margin-top: 14pt;
+  padding-top: 8pt;
+  border-top: 0.6pt solid #333;
+  font-size: 9pt;
+  color: #555;
+}
+.sign-block {
+  page-break-before: always;
+  margin-top: 8pt;
+}
+.sign-table td {
+  height: 220pt;
+  padding: 12pt;
+}
+.stamp-box {
+  margin-top: 10pt;
+  width: 110pt;
+  height: 110pt;
+  border: 1.2pt dashed #666;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #777;
+  font-size: 9pt;
+  text-align: center;
+}
+</style>
+</head>
+<body>
+  <div class="cover">
+    <p class="kind">Техническое задание · Приложение № 1 к Договору</p>
+    <h1>Техническое задание (ТЗ) — MVP портала аренды коммерческой недвижимости</h1>
+    <p class="meta">Документ для подписания · формат A4 · нумерация страниц внизу</p>
+  </div>
+  <h1>Техническое задание (ТЗ)</h1>
+<h2>Публичный сайт аренды коммерческой недвижимости и сопутствующие системы (MVP)</h2>
+<table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Тип документа</strong></td>
+<td>Техническое задание на проектирование и разработку</td>
+</tr>
+<tr>
+<td><strong>Версия</strong></td>
+<td><strong>1.1</strong> от <strong>27.07.2026</strong></td>
+</tr>
+<tr>
+<td><strong>Продукт</strong></td>
+<td>Веб-портал каталога коммерческой недвижимости в аренду + администрирование контента и обращений</td>
+</tr>
+<tr>
+<td><strong>Стек (целевой)</strong></td>
+<td>Публичный фронт: <strong>Vue 3</strong>; публичный API: <strong>Symfony</strong>; админ-панель: <strong>Laravel + Filament</strong>; СУБД — PostgreSQL (или согласованная СУБД хостинга); кэш — <strong>filesystem + HTTP</strong>; медиа — файлы на хостинге</td>
+</tr>
+<tr>
+<td><strong>Календарь поставки</strong></td>
+<td>По договору: старт <strong>01.08.2026</strong>, сдача на staging <strong>01.09.2026</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Оглавление</h2>
+<ol>
+<li><a href="#1-введение">Введение</a>  </li>
+<li><a href="#2-область-работ-scope-mvp">Область работ (Scope MVP)</a>  </li>
+<li><a href="#3-заинтересованные-стороны-и-роли-пользователей">Заинтересованные стороны и роли пользователей</a>  </li>
+<li><a href="#4-архитектура-и-принципы-интеграции">Архитектура и принципы интеграции</a>  </li>
+<li><a href="#5-информационная-архитектура-публичного-сайта">Информационная архитектура публичного сайта</a>  </li>
+<li><a href="#6-функциональные-требования-публичный-сайт">Функциональные требования: публичный сайт</a>  </li>
+<li><a href="#7-функциональные-требования-обращения-лиды">Функциональные требования: обращения (лиды)</a>  </li>
+<li><a href="#8-функциональные-требования-административная-панель">Функциональные требования: административная панель</a>  </li>
+<li><a href="#9-публичный-api-symfony-обзор-контракта">Публичный API (Symfony): обзор контракта</a>  </li>
+<li><a href="#10-данные-справочность-и-бизнес-правила">Данные, справочность и бизнес-правила</a><br />
+   - <a href="#105-свойства-сущности-объект">10.5. Свойства сущности «Объект»</a>  </li>
+<li><a href="#11-нефункциональные-требования">Нефункциональные требования</a>  </li>
+<li><a href="#12-критерии-приёмки">Критерии приёмки</a>  </li>
+<li><a href="#13-ориентиры-по-этапам-поставки">Ориентиры по этапам поставки</a>  </li>
+<li><a href="#14-открытые-параметры-и-приложения-к-тз">Открытые параметры и приложения к ТЗ</a>  </li>
+</ol>
+<hr />
+<h2>1. Введение</h2>
+<h3>1.1. Назначение документа</h3>
+<p>Документ фиксирует <strong>требования к разработке</strong> программного комплекса: публичного сайта, публичного backend-API и административной панели. Документ служит основой для оценки трудозатрат, проектирования, разработки, тестирования и приёмки результата.</p>
+<h3>1.2. Цели продукта (бизнес-цели MVP)</h3>
+<table>
+<thead>
+<tr>
+<th>№</th>
+<th>Цель</th>
+<th>Измеримый результат (ориентир)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G-01</td>
+<td>Дать пользователю <strong>быстрый подбор</strong> коммерческой недвижимости в аренду</td>
+<td>Работающий каталог с фильтрами, карточкой объекта с картой и блоком «Похожие»</td>
+</tr>
+<tr>
+<td>G-02</td>
+<td>Обеспечить <strong>качественное представление</strong> компании и доверие</td>
+<td>Разделы «О компании», новости, партнёры, политика конфиденциальности</td>
+</tr>
+<tr>
+<td>G-03</td>
+<td>Не терять <strong>обращения</strong> с сайта</td>
+<td>Сохранение в БД, просмотр в админке, дублирование на служебную почту</td>
+</tr>
+<tr>
+<td>G-04</td>
+<td>Обеспечить <strong>оперативное наполнение</strong> контента</td>
+<td>Админ-панель: объекты, новости, партнёры, настройки FAB, контент страниц (при выбранной модели), обращения</td>
+</tr>
+<tr>
+<td>G-05</td>
+<td>Подготовить основу для <strong>SEO</strong></td>
+<td>ЧПУ, метаданные, <code>sitemap.xml</code>, <code>robots.txt</code> на релизе</td>
+</tr>
+</tbody>
+</table>
+<h3>1.3. Описание продукта</h3>
+<ul>
+<li><strong>Тематика:</strong> только <strong>аренда</strong> коммерческой недвижимости (продажа объектов <strong>не входит</strong> в MVP).  </li>
+<li><strong>Пользователь публичного сайта:</strong> потенциальный арендатор / представитель бизнеса (неавторизованный гость).  </li>
+<li><strong>Операторы:</strong> сотрудники компании с доступом в админ-панель (роли см. раздел 3).</li>
+</ul>
+<h3>1.4. Термины и сокращения</h3>
+<table>
+<thead>
+<tr>
+<th>Термин</th>
+<th>Определение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Объект</strong></td>
+<td>Единица каталога: коммерческое помещение (или иной тип по классификатору проекта), публикуемый на сайте</td>
+</tr>
+<tr>
+<td><strong>Публикация</strong></td>
+<td>Состояние записи, при котором она доступна гостю на публичном сайте через API</td>
+</tr>
+<tr>
+<td><strong>Черновик</strong></td>
+<td>Запись, не отображаемая гостю на сайте</td>
+</tr>
+<tr>
+<td><strong>Facets</strong></td>
+<td>Набор уникальных значений для фильтров (город, район, тип и т.д.), вычисляемый по <strong>опубликованным</strong> объектам в БД</td>
+</tr>
+<tr>
+<td><strong>Лид / обращение</strong></td>
+<td>Запись о заполненной пользователем форме (интерес к объекту, обратная связь, FAB и т.д.)</td>
+</tr>
+<tr>
+<td><strong>FAB</strong></td>
+<td>Виджет быстрой связи: плавающая круглая кнопка с фото, по клику — форма связи</td>
+</tr>
+<tr>
+<td><strong>API</strong></td>
+<td>Публичный REST/JSON API на поддомене <code>api.*</code> (Symfony)</td>
+</tr>
+<tr>
+<td><strong>Админка</strong></td>
+<td>Панель на поддомене <code>admin.*</code> (Laravel + Filament)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>2. Область работ (Scope MVP)</h2>
+<h3>2.1. Состав поставки MVP</h3>
+<ol>
+<li><strong>Публичный сайт</strong> (<code>domain.ru</code>) — все маршруты из раздела 5, поведение из раздела 6.  </li>
+<li><strong>Публичный API</strong> (<code>api.domain.ru</code>) — методы из раздела 9, бизнес-логика из разделов 7, 10.  </li>
+<li><strong>Административная панель</strong> (<code>admin.domain.ru</code>) — функциональность раздела 8.  </li>
+<li><strong>Интеграции MVP:</strong> почтовая рассылка при создании лида; карты на карточке объекта (и опционально на контактах).</li>
+</ol>
+<h3>2.2. Продуктовые ограничения (зафиксировано)</h3>
+<ul>
+<li>Нет раздела <strong>продажи</strong> недвижимости.  </li>
+<li>Нет <strong>личного кабинета</strong> арендатора/брокера на публичном сайте в MVP.  </li>
+<li>Нет отдельного модуля <strong>справочников</strong> городов/районов в админке: значения для фильтров — <strong>агрегация по объектам</strong> (раздел 10).  </li>
+<li>Платный CDN / object storage в обязательную поставку <strong>не входят</strong> (см. §4.2, <code>docs/CACHE.md</code>).  </li>
+<li>Календарь поставки: старт <strong>01.08.2026</strong>, сдача <strong>01.09.2026</strong> (договор).</li>
+</ul>
+<hr />
+<h2>3. Заинтересованные стороны и роли пользователей</h2>
+<h3>3.1. Публичный сайт</h3>
+<table>
+<thead>
+<tr>
+<th>Роль</th>
+<th>Описание</th>
+<th>Ключевые действия</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Гость</strong></td>
+<td>Неавторизованный посетитель</td>
+<td>Просмотр каталога и карточек, фильтрация, отправка форм, просмотр новостей и статических страниц</td>
+</tr>
+</tbody>
+</table>
+<h3>3.2. Административная панель</h3>
+<table>
+<thead>
+<tr>
+<th>Роль</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Администратор</strong></td>
+<td>Полный доступ к контенту, настройкам FAB, контенту страниц (если модель предусмотрена), <strong>обращениям</strong>, пользователям и ролям; <strong>единственная</strong> роль, которая может <strong>публиковать</strong> и <strong>снимать с публикации</strong> объекты и новости</td>
+</tr>
+<tr>
+<td><strong>Менеджер</strong></td>
+<td>Создание <strong>новых</strong> объектов и новостей <strong>только как черновики</strong>; без доступа к публикации; без доступа к партнёрам, FAB, контенту страниц и управлению пользователями (если не согласовано иное); <strong>обращения</strong> — как минимум <strong>просмотр</strong> списка и карточки (без удаления и без настроек почты), если не согласовано иное</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Правило публикации (BR-01):</strong> на публичном сайте объект или новость видны гостю <strong>только</strong> после явной публикации <strong>Администратором</strong>.</p>
+<p><strong>OP-01 (согласовано):</strong> Менеджер может <strong>создавать и редактировать свои неопубликованные</strong> объекты и новости; опубликованные чужие/общие — без права публикации.</p>
+<hr />
+<h2>4. Архитектура и принципы интеграции</h2>
+<h3>4.1. Логическая схема компонентов</h3>
+<table>
+<thead>
+<tr>
+<th>Компонент</th>
+<th>URL (обозначение)</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Публичный фронтенд</td>
+<td><code>https://domain.ru</code></td>
+<td>UI, маршрутизация, вызовы API, SEO-обвязка</td>
+</tr>
+<tr>
+<td>Backend API</td>
+<td><code>https://api.domain.ru</code></td>
+<td>Публичные <code>GET</code>/<code>POST</code>, валидация, БД, геокодирование, почта, кэш</td>
+</tr>
+<tr>
+<td>Админ-панель</td>
+<td><code>https://admin.domain.ru</code></td>
+<td>CRUD, модерация, просмотр обращений</td>
+</tr>
+<tr>
+<td>Хранилище медиа</td>
+<td>Файлы на хостинге (<code>/storage</code>) + HTTP-кэш браузера; edge-CDN (например Cloudflare) — <strong>опционально</strong></td>
+<td>Изображения объектов, новостей, партнёров, FAB</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Принцип P-01 (источник данных):</strong> все динамические данные для гостя на продакшене получаются <strong>только</strong> через <strong>API</strong> из БД, наполняемой через админку. Подмена продакшен-данных статическими заглушками во фронте <strong>не допускается</strong>.</p>
+<p><strong>Принцип P-02 (связь админки и API):</strong> Laravel-админка и Symfony API работают с <strong>одной предметной областью</strong> (общая БД и/или согласованная схема синхронизации). Конкретная схема — в проектной документации по архитектуре.</p>
+<h3>4.2. Кэширование и производительность</h3>
+<p><strong>Инфраструктура кэша MVP:</strong> кэш строится на средствах, доступных на PHP shared-хостинге Заказчика — <strong>файловый прикладной кэш</strong> и <strong>HTTP-заголовки</strong>; внешний edge-CDN у Заказчика — опционально.</p>
+<table>
+<thead>
+<tr>
+<th>NFR-ID</th>
+<th>Требование</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NFR-PERF-01</td>
+<td>Для публичных <strong><code>GET</code></strong> с редко меняющимися данными (facets, партнёры, FAB, при согласовании — части списков) — <strong>HTTP-кэш</strong>: <code>Cache-Control</code>, <code>ETag</code> / условные запросы (304)</td>
+</tr>
+<tr>
+<td>NFR-PERF-02</td>
+<td>На стороне Symfony — <strong>прикладной файловый кэш</strong> (filesystem) для тяжёлых выборок с <strong>TTL</strong>; при возможности — <strong>инвалидация</strong> при изменениях в админке (HTTP-вызов внутреннего endpoint API или эквивалент)</td>
+</tr>
+<tr>
+<td>NFR-PERF-03</td>
+<td>Статика фронта (JS/CSS) и <strong>изображения</strong> — долгоживущий <code>Cache-Control</code> на веб-сервере (<code>.htaccess</code> / аналог). Внешний CDN/Cloudflare — <strong>опционально</strong>, не входит в обязательный объём, если не согласовано отдельно</td>
+</tr>
+<tr>
+<td>NFR-PERF-04</td>
+<td>Фронт может <strong>повторно использовать</strong> уже загруженные данные в рамках сессии без лишних дублей запросов; источник правды — сервер</td>
+</tr>
+</tbody>
+</table>
+<p>Конкретные TTL, ключи, заголовки для API/статики/изображений и чек-лист AC-10 — документ <strong><code>docs/CACHE.md</code></strong>.</p>
+<hr />
+<h2>5. Информационная архитектура публичного сайта</h2>
+<h3>5.1. Таблица маршрутов (ЧПУ)</h3>
+<table>
+<thead>
+<tr>
+<th>№</th>
+<th>URL</th>
+<th>Наименование</th>
+<th>Краткое назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>/</code></td>
+<td>Главная</td>
+<td>Hero-фильтр, подборка объектов, партнёры, преимущества, CTA/формы</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>/catalog</code></td>
+<td>Каталог</td>
+<td>Список объектов, фильтры, сортировка, пагинация</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>/property/{slug}</code></td>
+<td>Карточка объекта</td>
+<td>Галерея, описание, характеристики, <strong>карта с меткой</strong>, <strong>«Похожие» по расположению</strong>, форма интереса</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>/news</code></td>
+<td>Новости</td>
+<td>Список с пагинацией</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>/news/{slug}</code></td>
+<td>Новость</td>
+<td>Детальная страница</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>/about</code></td>
+<td>О компании</td>
+<td>Контент с API/БД</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>/contacts</code></td>
+<td>Контакты</td>
+<td>Реквизиты, форма → API; карта офиса — <strong>опционально</strong></td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>/privacy</code></td>
+<td>Политика конфиденциальности</td>
+<td>Юридический текст с API/БД</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Технические URL:</strong> <code>sitemap.xml</code>, <code>robots.txt</code> — отдаются фронтом или проксируются с API (фиксируется при деплое).</p>
+<h3>5.2. Диаграмма навигации (публичный сайт)</h3>
+<pre><code class="language-mermaid">flowchart TB
+  subgraph public[&quot;Публичный сайт&quot;]
+    H[&quot;/ — Главная&quot;]
+    C[&quot;/catalog — Каталог&quot;]
+    P[&quot;/property/{slug} — Объект&quot;]
+    N[&quot;/news — Новости&quot;]
+    ND[&quot;/news/{slug} — Новость&quot;]
+    A[&quot;/about — О компании&quot;]
+    CO[&quot;/contacts — Контакты&quot;]
+    PR[&quot;/privacy — Политика&quot;]
+  end
+  H --&gt; C
+  H --&gt; N
+  C --&gt; P
+  N --&gt; ND
+</code></pre>
+<h3>5.3. Диаграмма разделов админ-панели</h3>
+<pre><code class="language-mermaid">flowchart LR
+  subgraph admin[&quot;Админка Filament&quot;]
+    L[&quot;/login&quot;]
+    D[&quot;Dashboard&quot;]
+    OBJ[&quot;Объекты&quot;]
+    NEWS[&quot;Новости&quot;]
+    PART[&quot;Партнёры&quot;]
+    FAB[&quot;Виджет FAB&quot;]
+    LEADS[&quot;Обращения&quot;]
+    USR[&quot;Пользователи&quot;]
+  end
+  L --&gt; D
+  D --&gt; OBJ
+  D --&gt; NEWS
+  D --&gt; PART
+  D --&gt; FAB
+  D --&gt; LEADS
+  D --&gt; USR
+</code></pre>
+<hr />
+<h2>6. Функциональные требования: публичный сайт</h2>
+<p>Нумерация <strong>FR-PUB-xxx</strong> — публичный фронт и связанное поведение при работе с API.</p>
+<h3>6.1. Сквозные требования (все страницы)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Требование</th>
+<th>Детализация</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FR-PUB-001</td>
+<td><strong>Шапка</strong></td>
+<td>Логотип ведёт на <code>/</code>; пункты: Каталог, Новости, О компании, Контакты; активное состояние пункта — по согласованию; на узких экранах — бургер-меню</td>
+</tr>
+<tr>
+<td>FR-PUB-002</td>
+<td><strong>Подвал</strong></td>
+<td>Телефон, email, ссылка на политику, краткий текст/©; контакты кликабельны (<code>tel:</code>, <code>mailto:</code>)</td>
+</tr>
+<tr>
+<td>FR-PUB-003</td>
+<td><strong>Хлебные крошки</strong></td>
+<td>Опционально на каталоге, карточке объекта, новости — по согласованию с SEO</td>
+</tr>
+<tr>
+<td>FR-PUB-004</td>
+<td><strong>Состояния загрузки</strong></td>
+<td>Скелетоны или спиннеры без сдвига вёрстки (CLS в разумных пределах)</td>
+</tr>
+<tr>
+<td>FR-PUB-005</td>
+<td><strong>Пустые и ошибочные состояния</strong></td>
+<td>Пустой каталог после фильтров: текст, сброс, ссылка на контакты; нет новостей — короткое сообщение; 404 — отдельная страница; сеть/5xx — понятное сообщение и действие «обновить»</td>
+</tr>
+<tr>
+<td>FR-PUB-006</td>
+<td><strong>Формы (клиент)</strong></td>
+<td>Валидация обязательных полей, чекбокс согласия с политикой, блокировка двойной отправки, индикация «отправка…», отображение результата/ошибки от API</td>
+</tr>
+<tr>
+<td>FR-PUB-007</td>
+<td><strong>SEO</strong></td>
+<td>Уникальные <code>title</code> и <code>meta description</code> для типов страниц; канонический URL по <code>slug</code> для объекта и новости</td>
+</tr>
+<tr>
+<td>FR-PUB-008</td>
+<td><strong>Доступность (минимум)</strong></td>
+<td>Видимый фокус с клавиатуры; подписи полей; контраст по гайду; у FAB — осмысленный <code>aria-label</code></td>
+</tr>
+</tbody>
+</table>
+<h3>6.2. Виджет быстрой связи (FAB)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Требование</th>
+<th>Детализация</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FR-PUB-010</td>
+<td><strong>Отображение</strong></td>
+<td>Круглая кнопка у <strong>нижнего</strong> края экрана (типично справа); внутри — обрезанное по кругу <strong>фото</strong> из API; тень/обводка по UI-гайду</td>
+</tr>
+<tr>
+<td>FR-PUB-011</td>
+<td><strong>Условие показа</strong></td>
+<td>Виджет ренерируется, только если в настройках включён показ <strong>и</strong> есть валидное фото; иначе виджет <strong>не показывается</strong></td>
+</tr>
+<tr>
+<td>FR-PUB-012</td>
+<td><strong>Клик</strong></td>
+<td>Открывается модальное окно или боковая панель с формой связи (поля как в разделе 6.8); в payload — <strong>источник</strong>: виджет FAB</td>
+</tr>
+<tr>
+<td>FR-PUB-013</td>
+<td><strong>Доступность</strong></td>
+<td>Закрытие по <code>Escape</code> и клику вне области; фокус переносится в форму при открытии</td>
+</tr>
+</tbody>
+</table>
+<p>Данные FAB: <strong><code>GET /contact-widget</code></strong> <strong>или</strong> поле <code>contact_widget</code> в <strong><code>GET /main-page</code></strong> (эквивалент), см. раздел 9.</p>
+<h3>6.3. Главная страница (<code>/</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Требование</th>
+<th>Детализация</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FR-PUB-020</td>
+<td><strong>Hero: тексты</strong></td>
+<td>Заголовок и подзаголовок — с API (настройки главной / CMS в БД — по выбранной модели)</td>
+</tr>
+<tr>
+<td>FR-PUB-021</td>
+<td><strong>Hero: фильтр</strong></td>
+<td>Поля: улица (текст); город и район (списки/автодополнение из facets); площадь м² (от/до + двойной range-slider); кнопка «Применить». Продукт <strong>только аренда</strong> — без переключателя аренда/продажа и без «жилого» левого селектора типа сделки</td>
+</tr>
+<tr>
+<td>FR-PUB-022</td>
+<td><strong>Переход в каталог</strong></td>
+<td>Submit ведёт на <code>/catalog</code> с <strong>query-параметрами</strong>, согласованными с фильтрами каталога (имена и семантика <strong>должны совпадать</strong>)</td>
+</tr>
+<tr>
+<td>FR-PUB-023</td>
+<td><strong>Адаптив Hero</strong></td>
+<td>На узком экране: вертикальный стек полей (локация → площадь → кнопка)</td>
+</tr>
+<tr>
+<td>FR-PUB-024</td>
+<td><strong>Подборка объектов</strong></td>
+<td>3–6 карточек опубликованных объектов; правило: «последние N» и/или флаг «на главной» в модели объекта — <strong>один вариант или комбинация</strong> (фиксируется в API)</td>
+</tr>
+<tr>
+<td>FR-PUB-025</td>
+<td><strong>Блок «Наши партнёры»</strong></td>
+<td>Заголовок секции; сетка логотипов; <code>GET /partners</code>; только опубликованные, сортировка по полю порядка; при пустом ответе — нейтральный текст или скрытие секции (по согласованию)</td>
+</tr>
+<tr>
+<td>FR-PUB-026</td>
+<td><strong>Преимущества</strong></td>
+<td>Блоки иконка + заголовок + текст — с API по схеме контента</td>
+</tr>
+<tr>
+<td>FR-PUB-027</td>
+<td><strong>CTA / форма</strong></td>
+<td>Ссылка на контакты и/или форма на главной; отправка через <strong><code>POST</code></strong> лида (раздел 7)</td>
+</tr>
+</tbody>
+</table>
+<h3>6.4. Каталог (<code>/catalog</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Требование</th>
+<th>Детализация</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FR-PUB-030</td>
+<td><strong>Фильтры MVP</strong></td>
+<td>Площадь (от/до), город, район, тип помещения; кнопка «Сбросить»</td>
+</tr>
+<tr>
+<td>FR-PUB-031</td>
+<td><strong>Источник значений фильтров</strong></td>
+<td>Списки город/район/тип — из <strong>facets</strong> (агрегация по опубликованным объектам), не из отдельных справочников в админке</td>
+</tr>
+<tr>
+<td>FR-PUB-032</td>
+<td><strong>Запросы к API</strong></td>
+<td>При изменении фильтров — debounce <strong>или</strong> явная кнопка «Применить» (единый UX по согласованию)</td>
+</tr>
+<tr>
+<td>FR-PUB-033</td>
+<td><strong>URL</strong></td>
+<td>Состояние фильтров отражается в <strong>query</strong> (желательно также поддержать «поделиться ссылкой»)</td>
+</tr>
+<tr>
+<td>FR-PUB-034</td>
+<td><strong>Шапка зоны списка</strong></td>
+<td>Счётчик «Найдено: N»; выпадающая <strong>сортировка</strong> (набор полей сортировки — в спецификации API)</td>
+</tr>
+<tr>
+<td>FR-PUB-035</td>
+<td><strong>Сетка и пагинация</strong></td>
+<td>Карточка ведёт на <code>/property/{slug}</code>; пагинация: <code>page</code> или cursor — по контракту API; при смене страницы — поведение скролла по согласованию</td>
+</tr>
+<tr>
+<td>FR-PUB-036</td>
+<td><strong>Валидация диапазонов</strong></td>
+<td>«От» не больше «до» для площади; подсказки у полей</td>
+</tr>
+<tr>
+<td>FR-PUB-037</td>
+<td><strong>Макет</strong></td>
+<td>Desktop: колонка фильтров слева, контент справа; tablet/mobile: фильтры в сворачиваемой панели / bottom sheet</td>
+</tr>
+</tbody>
+</table>
+<h3>6.5. Карточка объекта (<code>/property/{slug}</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Требование</th>
+<th>Детализация</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FR-PUB-040</td>
+<td><strong>Галерея</strong></td>
+<td>Основное изображение, миниатюры или свайп; ленивая загрузка; <code>alt</code> по названию объекта</td>
+</tr>
+<tr>
+<td>FR-PUB-041</td>
+<td><strong>Шапка карточки</strong></td>
+<td>Название, адрес, район, площадь, тип — из API</td>
+</tr>
+<tr>
+<td>FR-PUB-042</td>
+<td><strong>Описание</strong></td>
+<td>Безопасный HTML или markdown→HTML; белый список тегов на backend</td>
+</tr>
+<tr>
+<td>FR-PUB-043</td>
+<td><strong>Характеристики</strong></td>
+<td>Таблица или пары ключ–значение из модели</td>
+</tr>
+<tr>
+<td>FR-PUB-044</td>
+<td><strong>Карта</strong></td>
+<td>Интерактивная карта (<strong>Яндекс.Карты</strong> — <strong>OP-02</strong>); <strong>одна метка</strong> на точке объекта; центр и масштаб по координатам и/или результату <strong>геокодирования адреса</strong> на backend (в админке при сохранении); на мобильных — предотвращение случайного захвата скролла страницы картой (паттерн по гайду)</td>
+</tr>
+<tr>
+<td>FR-PUB-045</td>
+<td><strong>Форма интереса</strong></td>
+<td>Поля: имя, телефон, email (<strong>опционально</strong> — <strong>OP-03</strong>), комментарий, согласие с политикой; <code>POST</code> с идентификатором объекта; см. раздел 7</td>
+</tr>
+<tr>
+<td>FR-PUB-046</td>
+<td><strong>Блок «Похожие» (обязательный)</strong></td>
+<td>Заголовок секции «Похожие»; <strong>2–6</strong> карточек того же шаблона, что в каталоге</td>
+</tr>
+<tr>
+<td>FR-PUB-047</td>
+<td><strong>Алгоритм «Похожие»</strong></td>
+<td>Подбор <strong>по расположению</strong>: приоритет — тот же <strong>район и город</strong>; при нехватке выдачи — расширение: <strong>город</strong>, затем <strong>радиус</strong> от координат; исключить <strong>текущий</strong> объект; только <strong>опубликованные</strong>; детальные пороги радиуса и порядок расширения — <strong>в контракте API</strong></td>
+</tr>
+<tr>
+<td>FR-PUB-048</td>
+<td><strong>Источник данных «Похожие»</strong></td>
+<td>Вложение в <strong><code>GET /properties/{id}</code></strong> <strong>или</strong> отдельный <strong><code>GET /properties/{id}/similar</code></strong> (или эквивалент)</td>
+</tr>
+<tr>
+<td>FR-PUB-049</td>
+<td><strong>Недоступный объект</strong></td>
+<td>Черновик и снятый с публикации — для гостя <strong>404</strong></td>
+</tr>
+</tbody>
+</table>
+<h3>6.6. Новости (<code>/news</code>, <code>/news/{slug}</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Требование</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FR-PUB-050</td>
+<td>Список: только опубликованные; сортировка по дате убыванию; пагинация; обложка, дата, заголовок, лид</td>
+</tr>
+<tr>
+<td>FR-PUB-051</td>
+<td>Деталь: дата, H1, обложка (опц.), тело; опционально «Читайте также» (2–3 материала)</td>
+</tr>
+</tbody>
+</table>
+<h3>6.7. Статические разделы (<code>/about</code>, <code>/contacts</code>, <code>/privacy</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Требование</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FR-PUB-060</td>
+<td>Контент страниц — из <strong>API/БД</strong>; структура секций — в спецификации контент-API</td>
+</tr>
+<tr>
+<td>FR-PUB-061</td>
+<td><strong>Контакты:</strong> реквизиты, режим; форма обратной связи → лиды (раздел 7); карта офиса на странице контактов — <strong>не обязательна</strong> (<strong>OP-04</strong>)</td>
+</tr>
+</tbody>
+</table>
+<h3>6.8. Общие правила полей форм (лиды)</h3>
+<table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Правило</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Имя</td>
+<td>Обязательно, лимит длины</td>
+</tr>
+<tr>
+<td>Телефон</td>
+<td>Обязательно; маска на UI; нормализация на сервере</td>
+</tr>
+<tr>
+<td>Email</td>
+<td><strong>Опционально</strong> (OP-03); при заполнении — формат email</td>
+</tr>
+<tr>
+<td>Комментарий</td>
+<td>Опционально, лимит длины</td>
+</tr>
+<tr>
+<td>Согласие с политикой</td>
+<td>Обязательный чекбокс перед отправкой</td>
+</tr>
+<tr>
+<td>Источник</td>
+<td>Передаётся в API неизменноем кодом: главная / контакты / FAB / карточка объекта</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>7. Функциональные требования: обращения (лиды)</h2>
+<h3>7.1. Сценарии создания лида</h3>
+<p>Лид создаётся при успешной отправке формы с:</p>
+<ul>
+<li>главной (CTA);  </li>
+<li>страницы контактов;  </li>
+<li>модального окна FAB;  </li>
+<li>карточки объекта (интерес к конкретному объекту).</li>
+</ul>
+<h3>7.2. Требования к обработке на backend (Symfony)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Требование</th>
+<th>Детализация</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FR-LEAD-001</td>
+<td><strong>Валидация</strong></td>
+<td>Проверка обязательных полей, формата телефона/email, факта согласия с политикой</td>
+</tr>
+<tr>
+<td>FR-LEAD-002</td>
+<td><strong>Персистентность</strong></td>
+<td>Успешная запись <strong>всегда</strong> фиксируется в БД до/независимо от почты (см. ниже)</td>
+</tr>
+<tr>
+<td>FR-LEAD-003</td>
+<td><strong>Ответ клиенту</strong></td>
+<td>Успех: <code>201</code> или <code>204</code> — по контракту; ошибки: <code>422</code> с полями; rate limiting на <code>POST</code></td>
+</tr>
+<tr>
+<td>FR-LEAD-004</td>
+<td><strong>Почта</strong></td>
+<td>После успешной записи инициируется отправка письма на <strong>один или несколько</strong> адресов из <strong>конфигурации окружения</strong> (не из UI админки в MVP). Тело письма: ключевые поля + источник + при наличии — объект</td>
+</tr>
+<tr>
+<td>FR-LEAD-005</td>
+<td><strong>Ошибка SMTP</strong></td>
+<td>Запись в БД <strong>сохраняется</strong>; в MVP — <strong>синхронная</strong> отправка письма в том же запросе; при сбое SMTP лид в БД остаётся доступен в админке (<strong>OP-05</strong>: без обязательного UI «повторной отправки»)</td>
+</tr>
+<tr>
+<td>FR-LEAD-006</td>
+<td><strong>Безопасность</strong></td>
+<td>Публичный API <strong>не отдаёт</strong> список лидов; только приём <code>POST</code></td>
+</tr>
+</tbody>
+</table>
+<h3>7.3. Требования к админке (отображение лидов)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Требование</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FR-LEAD-010</td>
+<td>Раздел <strong>«Обращения»</strong>: таблица, сортировка по дате создания</td>
+</tr>
+<tr>
+<td>FR-LEAD-011</td>
+<td><strong>Фильтры:</strong> дата, источник, привязка к объекту (если поле есть в модели)</td>
+</tr>
+<tr>
+<td>FR-LEAD-012</td>
+<td><strong>Карточка просмотра:</strong> все сохранённые поля в read-only для аудита</td>
+</tr>
+<tr>
+<td>FR-LEAD-013</td>
+<td>Опционально: флаг <strong>«обработано»</strong> / статус — <strong>только Администратор</strong>, если поле включено в релиз</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>8. Функциональные требования: административная панель</h2>
+<h3>8.1. Перечень разделов MVP</h3>
+<table>
+<thead>
+<tr>
+<th>Раздел</th>
+<th>Функции</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Авторизация</strong></td>
+<td>Вход, выход, восстановление пароля (стандарт Filament)</td>
+</tr>
+<tr>
+<td><strong>Объекты</strong></td>
+<td>Список, создание, редактирование; черновик/опубликовано; <code>slug</code>; поля: тип, город, район, площадь, описание, галерея; <strong>адрес и/или координаты</strong> для карты и «Похожих»; флаг «на главной» (если используется); порядок фото</td>
+</tr>
+<tr>
+<td><strong>Новости</strong></td>
+<td>Полный CRUD; публикация; обложка, анонс, тело, дата</td>
+</tr>
+<tr>
+<td><strong>Партнёры</strong></td>
+<td>CRUD; логотип; внешняя ссылка (опц.); порядок; публикация</td>
+</tr>
+<tr>
+<td><strong>Виджет FAB</strong></td>
+<td>Фото, имя, опц. должность/подпись; флаг показа на сайте</td>
+</tr>
+<tr>
+<td><strong>Контент страниц</strong> <em>(если модель включена в релиз)</em></td>
+<td>Тексты для <code>/about</code>, <code>/contacts</code>, <code>/privacy</code>; при необходимости блоки главной</td>
+</tr>
+<tr>
+<td><strong>Обращения</strong></td>
+<td>См. раздел 7.3</td>
+</tr>
+<tr>
+<td><strong>Пользователи</strong></td>
+<td>Учётные записи; назначение роли Администратор / Менеджер</td>
+</tr>
+</tbody>
+</table>
+<h3>8.2. Матрица прав (сводка)</h3>
+<table>
+<thead>
+<tr>
+<th>Действие</th>
+<th>Администратор</th>
+<th>Менеджер</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Публиковать / снимать с публикации объекты и новости</td>
+<td>✅</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>Создавать объекты и новости (черновик по умолчанию)</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Партнёры, FAB, контент страниц, пользователи</td>
+<td>✅</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>Обращения: просмотр</td>
+<td>✅</td>
+<td>✅ (если не согласовано иное)</td>
+</tr>
+<tr>
+<td>Обращения: смена статуса «обработано» / удаление</td>
+<td>✅ (если предусмотрено моделью)</td>
+<td>❌</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>9. Публичный API (Symfony): обзор контракта</h2>
+<h3>9.1. Чтение (<code>GET</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>Путь</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/properties</code></td>
+<td>Список с фильтрами и пагинацией; опционально facets в том же ответе</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/properties/facets</code></td>
+<td>Агрегаты для Hero и каталога (URI при необходимости отдельного ресурса)</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/properties/{id}</code></td>
+<td>Деталь: поля карточки, координаты/данные для карты, вложенные <strong>«Похожие»</strong> — если не вынесены отдельно</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/properties/{id}/similar</code></td>
+<td>Только «Похожие» по расположению — если не вложены в деталь</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/news</code></td>
+<td>Список новостей</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/news/{id}</code></td>
+<td>Деталь новости</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/partners</code></td>
+<td>Опубликованные партнёры</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/contact-widget</code> <strong>или</strong> данные FAB в <code>/main-page</code></td>
+<td>Настройки FAB (допускается эквивалент)</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><em>согласованный путь</em></td>
+<td>Контент страниц и при необходимости блоки главной</td>
+</tr>
+</tbody>
+</table>
+<h3>9.2. Приём лидов (<code>POST</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>Путь</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST</code></td>
+<td><code>/leads</code>, <code>/feedback</code> или единый <code>/inquiries</code></td>
+<td>Создание лида: поля формы, согласие, <code>property_id</code>/slug (опц.), <strong>источник</strong></td>
+</tr>
+</tbody>
+</table>
+<h3>9.3. Общие договорённости по API</h3>
+<ul>
+<li>Формат JSON: обёртка с <code>data</code>, для списков — <code>meta</code> (пагинация).  </li>
+<li>Ошибки валидации: <code>422</code> с привязкой к полям.  </li>
+<li><strong>CORS:</strong> разрешённые origin — публичный сайт и админка (включая стейджинг-домены по шаблону).  </li>
+<li><strong>Кэширование</strong> публичных <code>GET</code>: заголовки по разделу 4.2.  </li>
+<li><strong>Rate limiting</strong> на <code>POST</code> лидов.</li>
+</ul>
+<hr />
+<h2>10. Данные, справочность и бизнес-правила</h2>
+<h3>10.1. Справочники городов/районов</h3>
+<p><strong>BR-02:</strong> отдельной сущности «справочник локаций» в админке <strong>нет</strong>. Значения для фильтров Hero и каталога формируются <strong>агрегацией DISTINCT</strong> (или эквивалент) по полям <strong>опубликованных</strong> объектов.</p>
+<h3>10.2. Публикация контента</h3>
+<p><strong>BR-01</strong> (повтор): публикация объектов и новостей — только <strong>Администратор</strong>.<br />
+<strong>BR-03:</strong> снятие с публикации: объект недоступен гостю; прямая ссылка — <strong>404</strong>.</p>
+<h3>10.3. Геоданные объекта</h3>
+<p><strong>BR-04:</strong> для отображения карты и качественного подбора «Похожих» в БД хранятся <strong>координаты</strong> и/или <strong>полный адрес</strong> для серверного геокодирования (если координаты не введены вручную).</p>
+<h3>10.4. Партнёры</h3>
+<p><strong>BR-05:</strong> на сайт через API попадают только записи с флагом публикации; сортировка по полю <strong>порядок</strong>.</p>
+<p><a id="105-свойства-сущности-объект"></a></p>
+<h3>10.5. Свойства сущности «Объект»</h3>
+<p>Ниже — <strong>сводная модель данных объекта</strong> для согласования с заказчиком и фиксации в контракте API/БД. В рамках MVP учитывается <strong>только аренда</strong> коммерческой недвижимости (поля продажи, инвестиционные показатели в духе МАП/ГАП и т.п. <strong>не входят</strong>). Отдельного справочника станций метро <strong>нет</strong>; локация задаётся адресом, городом и районом.</p>
+<p><strong>Исключение из таблицы:</strong> технические поля учёта записи (<code>id</code>, метки времени создания/изменения и т.д.) — по решению исполнителя в схеме БД; в публичном JSON для гостя не обязательны.</p>
+<h4>Таблица свойств (бизнес- и контентные)</h4>
+<table>
+<thead>
+<tr>
+<th>Свойство (логическое имя)</th>
+<th>Смысл</th>
+<th>Обязательность</th>
+<th>Примечание для согласования</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>title</code></td>
+<td>Краткое название / заголовок карточки</td>
+<td>Да</td>
+<td>Отображается в шапке карточки и в списках (см. FR-PUB-041)</td>
+</tr>
+<tr>
+<td><code>address_line</code></td>
+<td>Адрес одной строкой для UI</td>
+<td>Да*</td>
+<td>*Обязателен, если нет разложенного адреса; иначе собирается из частей — фиксируется в API</td>
+</tr>
+<tr>
+<td><code>city</code></td>
+<td>Город</td>
+<td>Да</td>
+<td>Участвует в фильтрах и facets (FR-PUB-030, BR-02)</td>
+</tr>
+<tr>
+<td><code>district</code></td>
+<td>Район</td>
+<td>Да</td>
+<td>Участвует в фильтрах, «Похожих» (раздел 6.5)</td>
+</tr>
+<tr>
+<td><code>property_type</code></td>
+<td>Тип помещения</td>
+<td>Да</td>
+<td>Значение из классификатора проекта; фильтр каталога</td>
+</tr>
+<tr>
+<td><code>area_m2</code></td>
+<td>Площадь, м²</td>
+<td>Да</td>
+<td>Число; фильтр каталога и Hero (FR-PUB-021, FR-PUB-030)</td>
+</tr>
+<tr>
+<td><code>rent_monthly</code></td>
+<td>Арендная ставка, ₽/мес</td>
+<td>Опционально</td>
+<td><strong>Согласовать:</strong> одна цифра достаточно или нужны «от/до», ставка за м², НДС включён/нет</td>
+</tr>
+<tr>
+<td><code>rent_terms</code></td>
+<td>Условия аренды текстом</td>
+<td>Опционально</td>
+<td>Например коммунальные, депозит, индексация — если не укладываются в одно число</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>Описание объекта</td>
+<td>Рекомендуется</td>
+<td>Безопасный HTML / markdown→HTML (FR-PUB-042)</td>
+</tr>
+<tr>
+<td><code>characteristics</code></td>
+<td>Характеристики</td>
+<td>Опционально</td>
+<td><strong>Согласовать формат:</strong> фиксированный набор полей (этаж, вход, высота потолков, мощность, коммуникации и т.д.) <strong>или</strong> список пар «ключ–значение» из админки для таблицы на карточке (FR-PUB-043)</td>
+</tr>
+<tr>
+<td><code>address_full</code></td>
+<td>Полный адрес для геокодирования</td>
+<td>Условно</td>
+<td>Обязателен, если нет ручных координат и требуется построение метки по адресу (BR-04)</td>
+</tr>
+<tr>
+<td><code>latitude</code>, <code>longitude</code></td>
+<td>Координаты точки на карте</td>
+<td>Условно</td>
+<td>Задаются вручную <strong>или</strong> вычисляются на backend; для карты и «Похожих» (BR-04, FR-PUB-044)</td>
+</tr>
+<tr>
+<td><code>images</code></td>
+<td>Галерея фотографий</td>
+<td>Рекомендуется</td>
+<td>Порядок сортировки, ссылки на файлы; <code>alt</code> для доступности (FR-PUB-040)</td>
+</tr>
+<tr>
+<td><code>floor_plan_url</code></td>
+<td>Планировка</td>
+<td>Опционально</td>
+<td>URL или идентификатор файла в хранилище — <strong>включать ли в MVP</strong></td>
+</tr>
+<tr>
+<td><code>featured_on_home</code></td>
+<td>Показывать в подборке на главной</td>
+<td>Опционально</td>
+<td>Если реализуется правило FR-PUB-024 с флагом</td>
+</tr>
+</tbody>
+</table>
+<h4>Служебные поля жизненного цикла и публикации (согласовать отображение в админке и API)</h4>
+<table>
+<thead>
+<tr>
+<th>Свойство</th>
+<th>Смысл</th>
+<th>Примечание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>slug</code></td>
+<td>ЧПУ для URL <code>/property/{slug}</code></td>
+<td>Уникальность, генерация из названия или ручной ввод</td>
+</tr>
+<tr>
+<td><code>published</code> / статус</td>
+<td>Черновик / опубликовано</td>
+<td>BR-01, BR-03; для гостя в выдачу только опубликованные</td>
+</tr>
+<tr>
+<td><code>meta_title</code>, <code>meta_description</code></td>
+<td>SEO карточки</td>
+<td>Опционально; при отсутствии — правила подстановки по шаблону (FR-PUB-007)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>OP для фиксации при проектировании:</strong> обязательность <code>rent_monthly</code> vs только текст в описании; состав <code>characteristics</code>; наличие <code>floor_plan_url</code> в MVP; нужен ли отдельный ввод улицы для Hero (FR-PUB-021) как часть адреса или достаточно <code>address_full</code>.</p>
+<hr />
+<h2>11. Нефункциональные требования</h2>
+<h3>11.1. Производительность и масштабируемость</h3>
+<p>См. <strong>раздел 4.2</strong> (NFR-PERF-01 … 04). Дополнительно: время ответа типовых страниц при профиле нагрузки — согласовать в приложении (например p95 для главной и каталога).</p>
+<h3>11.2. Надёжность и целостность лидов</h3>
+<ul>
+<li>Запись лида в БД — <strong>приоритетнее</strong> уведомления по почте.  </li>
+<li>Идемпотентность <code>POST</code> при повторной отправке с клиента — <strong>OP-06</strong> (ключ клиента / дедупликация по времени — по решению).</li>
+</ul>
+<h3>11.3. Безопасность (минимум MVP)</h3>
+<table>
+<thead>
+<tr>
+<th>NFR-ID</th>
+<th>Требование</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NFR-SEC-01</td>
+<td>Админ-панель только по HTTPS; учётные записи с паролем по политике сложности (настраивается в Laravel)</td>
+</tr>
+<tr>
+<td>NFR-SEC-02</td>
+<td>Защита форм от спама: rate limit, при необходимости honeypot/captcha — <strong>OP-07</strong></td>
+</tr>
+<tr>
+<td>NFR-SEC-03</td>
+<td>Загрузка файлов в админке: ограничение типов и размера; сканирование — по инфраструктуре</td>
+</tr>
+</tbody>
+</table>
+<h3>11.4. Наблюдаемость и эксплуатация</h3>
+<table>
+<thead>
+<tr>
+<th>NFR-ID</th>
+<th>Требование</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NFR-OPS-01</td>
+<td>Логирование ошибок API и фаталов фронта (инструмент — по выбору стека)</td>
+</tr>
+<tr>
+<td>NFR-OPS-02</td>
+<td>Health-check эндпоинт API — по согласованию для мониторинга</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>12. Критерии приёмки</h2>
+<p>Приёмка считается пройденной, если выполняются <strong>все</strong> пункты ниже (проверка на стейджинге, данные в БД — реальные или тестовые согласованного профиля).</p>
+<table>
+<thead>
+<tr>
+<th>№</th>
+<th>Критерий</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AC-01</td>
+<td>Реализованы все маршруты из раздела 5.1; нет «битых» ссылок в основной навигации</td>
+</tr>
+<tr>
+<td>AC-02</td>
+<td><strong>Каталог:</strong> фильтры площадь, город, район, тип; значения списков из facets; пагинация; состояние фильтров в URL; переход в карточку объекта</td>
+</tr>
+<tr>
+<td>AC-03</td>
+<td><strong>Карточка объекта:</strong> галерея, шапка, описание, характеристики; <strong>карта с одной меткой</strong> по данным API; обязательный блок <strong>«Похожие»</strong> по правилам раздела 6.5; форма интереса с валидацией и успешным <code>POST</code></td>
+</tr>
+<tr>
+<td>AC-04</td>
+<td><strong>Главная:</strong> Hero-фильтр ведёт в каталог с корректными параметрами; подборка объектов; блок партнёров из <code>GET /partners</code>; FAB по настройкам</td>
+</tr>
+<tr>
+<td>AC-05</td>
+<td><strong>Формы / лиды:</strong> с любого разрешённого источника создаётся запись в БД; при настроенном SMTP уходит письмо на служебный адрес из конфигурации; пользователь видит результат операции. Отсутствие SMTP по вине Заказчика не блокирует приёмку при успешной записи в БД и корректном UX</td>
+</tr>
+<tr>
+<td>AC-06</td>
+<td><strong>Админка:</strong> раздел «Обращения» отображает созданные записи; права ролей соответствуют разделу 8.2</td>
+</tr>
+<tr>
+<td>AC-07</td>
+<td><strong>Роли:</strong> Менеджер не может опубликовать объект/новость; Администратор может</td>
+</tr>
+<tr>
+<td>AC-08</td>
+<td><strong>SEO:</strong> уникальные <code>title</code>/<code>description</code> на ключевых типах страниц; доступны <code>sitemap.xml</code> и <code>robots.txt</code></td>
+</tr>
+<tr>
+<td>AC-09</td>
+<td><strong>Адаптив:</strong> без критических артефактов на контрольных ширинах (например 360 / 768 / 1280 px)</td>
+</tr>
+<tr>
+<td>AC-10</td>
+<td><strong>Кэш:</strong> согласованные публичные <code>GET</code> отдают заголовки кэширования (<code>Cache-Control</code> / <code>ETag</code>); статика и изображения отдают долгоживущий <code>Cache-Control</code>; при изменении данных в админке обновление видно гостю не позже TTL <strong>или</strong> сразу после инвалидации — по чек-листу <code>docs/CACHE.md</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>13. Ориентиры по этапам поставки</h2>
+<p>Календарные даты поставки — <strong>по договору</strong>: старт <strong>01.08.2026</strong>, промежуточная демонстрация <strong>19.08.2026</strong>, сдача на staging <strong>01.09.2026</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Этап</th>
+<th>Ориентировочный срок</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Уточнение ТЗ и проектирование API/моделей</td>
+<td>3–5 рабочих дней</td>
+</tr>
+<tr>
+<td>API (Symfony)</td>
+<td>≈ 1,5 недели (параллельно с админкой)</td>
+</tr>
+<tr>
+<td>Админка (Laravel + Filament)</td>
+<td>≈ 1,5 недели</td>
+</tr>
+<tr>
+<td>Frontend MVP</td>
+<td>≈ 2 недели</td>
+</tr>
+<tr>
+<td>Интеграционное тестирование, деплой, инструкция</td>
+<td>3–4 рабочих дня</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Сводно:</strong> порядка <strong>4–5 недель</strong> календаря (с параллелью этапов).</p>
+<hr />
+<h2>14. Открытые параметры и приложения к ТЗ</h2>
+<h3>14.1. Согласованные параметры проектирования</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Решение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OP-01</td>
+<td>Менеджер редактирует <strong>свои</strong> черновики</td>
+</tr>
+<tr>
+<td>OP-02</td>
+<td>Карты: <strong>Яндекс.Карты</strong></td>
+</tr>
+<tr>
+<td>OP-03</td>
+<td>Email в формах лида — <strong>опционально</strong></td>
+</tr>
+<tr>
+<td>OP-04</td>
+<td>Карта офиса на <code>/contacts</code> — <strong>не обязательна</strong></td>
+</tr>
+<tr>
+<td>OP-05</td>
+<td>Синхронная отправка писем о лидах; отдельная брокерная очередь и UI повторной отправки — не обязательны</td>
+</tr>
+<tr>
+<td>OP-06</td>
+<td>Идемпотентность POST лидов — <strong>не обязательна</strong> в MVP (достаточно UI-блокировки двойной отправки)</td>
+</tr>
+<tr>
+<td>OP-07</td>
+<td>Captcha — <strong>не обязательна</strong>; rate limit (+ honeypot по возможности) достаточен</td>
+</tr>
+</tbody>
+</table>
+<h3>14.2. Приложения / связанные документы</h3>
+<table>
+<thead>
+<tr>
+<th>Документ</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>docs/CACHE.md</code></td>
+<td>Чек-лист кэша API/статики/изображений (AC-10, NFR-PERF)</td>
+</tr>
+<tr>
+<td><code>docs/BACKEND.md</code></td>
+<td>Описание API и админки для эксплуатации</td>
+</tr>
+<tr>
+<td>Договор + КП</td>
+<td>Сроки, цена, порядок приёмки</td>
+</tr>
+</tbody>
+</table>
+<h3>14.3. Вне объёма MVP (напоминание)</h3>
+<p>Продажа недвижимости; ЛК; справочники локаций; платный CDN/object storage; домен/SSL/прод-хостинг под финальный бренд Заказчика; контент Заказчика; ключи SMTP и карт (предоставляет Заказчик).</p>
+  
+<div class="sign-block">
+  <h2>ПОДПИСИ СТОРОН / МЕСТО ДЛЯ ПЕЧАТИ</h2>
+  <p>Документ составлен в двух экземплярах, имеющих одинаковую юридическую силу, по одному для каждой Стороны.</p>
+  <table class="sign-table">
+    <tr>
+      <th style="width:50%">ЗАКАЗЧИК</th>
+      <th style="width:50%">ИСПОЛНИТЕЛЬ</th>
+    </tr>
+    <tr>
+      <td>
+        <p>_______________________________</p>
+        <p style="font-size:9pt;color:#555;">(наименование)</p>
+        <p style="margin-top:14pt;">Должность: _______________________</p>
+        <p>Подпись: ___________ / ___________</p>
+        <p style="font-size:9pt;color:#555;">М.П.</p>
+        <div class="stamp-box">место<br/>для печати</div>
+        <p style="margin-top:12pt;">Дата: «___» __________ 20___ г.</p>
+      </td>
+      <td>
+        <p><strong>ИП Муравов Алексей Анатольевич</strong></p>
+        <p style="font-size:9pt;">ИНН 526106729619 · ОГРНИП 326527500113133</p>
+        <p style="margin-top:14pt;">Подпись: ___________ / Муравов А.А.</p>
+        <p style="font-size:9pt;color:#555;">М.П.</p>
+        <div class="stamp-box">место<br/>для печати</div>
+        <p style="margin-top:12pt;">Дата: «___» __________ 20___ г.</p>
+      </td>
+    </tr>
+  </table>
+</div>
+
+  <div class="stamp-note">
+    Документ подготовлен для печати и подписания. При бумажном экземпляре — подпись и печать (при наличии) на листе подписей; по соглашению Сторон — также на каждом листе.
+  </div>
+</body>
+</html>

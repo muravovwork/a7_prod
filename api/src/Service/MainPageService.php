@@ -86,6 +86,10 @@ final readonly class MainPageService
             'photo_path' => $fab->getPhotoPath(),
             'name' => $fab->getName(),
             'subtitle' => $fab->getSubtitle(),
+            'message' => $fab->getMessage(),
+            'phone' => $fab->getPhone(),
+            'whatsapp_url' => $fab->getWhatsappUrl(),
+            'telegram_url' => $fab->getTelegramUrl(),
         ];
     }
 

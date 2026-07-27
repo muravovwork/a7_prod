@@ -1,6 +1,8 @@
 # Backend A7 MVP — документация
 
-Монорепозиторий: общая **PostgreSQL**, кеш и очереди в **Redis**.
+Монорепозиторий: общая **PostgreSQL**.  
+**Прод/staging (REG.RU): без Redis** — файловый кэш API, HTTP-заголовки, почта синхронно.  
+Подробности: [`CACHE.md`](CACHE.md).
 
 | Приложение | Путь | URL (локально) |
 |------------|------|----------------|
@@ -15,8 +17,10 @@ Symfony **читает** те же таблицы, что создаёт Laravel
 ## Быстрый старт
 
 ```bash
-./app.sh up          # nginx, php, postgres, redis, mailpit, messenger, queue
+./app.sh up          # nginx, php, postgres, redis*, mailpit, messenger, queue
 ```
+
+\* Контейнер Redis в Docker — **только для локальной разработки** (опционально). На REG.RU не используется.
 
 Первый раз (миграции + демо-данные):
 
@@ -45,10 +49,10 @@ docker compose --env-file .env exec php bash -lc "cd /var/www/api && composer in
 | Переменная | Назначение |
 |------------|------------|
 | `DB_*` | PostgreSQL (`DB_HOST=postgres` в Docker) |
-| `REDIS_HOST` | `redis` в Docker |
-| `QUEUE_CONNECTION` | `redis` |
-| `CACHE_STORE` | `redis` |
-| `LEAD_NOTIFICATION_EMAILS` | CSV e-mail для лидов (дублирует Symfony) |
+| `CACHE_STORE` | **Прод:** `file`. Локально допустим `redis` |
+| `QUEUE_CONNECTION` | **Прод:** `sync` или `database`. Локально допустим `redis` |
+| `API_CACHE_INVALIDATION_ENABLED` | Вкл. HTTP-инвалидации кэша API (см. `CACHE.md`) |
+| `API_CACHE_PURGE_URL` / `API_CACHE_PURGE_TOKEN` | URL и секрет purge-endpoint API (когда включён) |
 | `GEOCODER_URL` | URL Nominatim (по умолчанию OpenStreetMap) |
 
 ### API (`api/.env`)
@@ -56,11 +60,11 @@ docker compose --env-file .env exec php bash -lc "cd /var/www/api && composer in
 | Переменная | Назначение |
 |------------|------------|
 | `DATABASE_URL` | PostgreSQL (та же БД `a7`) |
-| `REDIS_URL` | `redis://redis:6379` |
-| `MESSENGER_TRANSPORT_DSN` | `redis://redis:6379/messages` |
+| `MESSENGER_TRANSPORT_DSN` | **Прод:** `sync://`. Локально допустим Redis |
 | `CORS_ALLOW_ORIGINS` | CSV origins (фронт, админка) |
 | `LEAD_NOTIFICATION_EMAILS` | CSV получателей писем по лидам |
 | `MAILER_DSN` | SMTP (`smtp://mailpit:1025` локально) |
+| `CACHE_PURGE_TOKEN` | Секрет для `POST /api/internal/cache/invalidate` (совпадает с `API_CACHE_PURGE_TOKEN` в админке) |
 
 ---
 
@@ -70,7 +74,7 @@ docker compose --env-file .env exec php bash -lc "cd /var/www/api && composer in
 
 | Метод | Путь | Описание |
 |-------|------|----------|
-| GET | `/api/health` | БД, Redis, очередь |
+| GET | `/api/health` | БД (и служебные проверки) |
 | GET | `/api/properties` | Каталог (фильтры, пагинация, сортировка) |
 | GET | `/api/properties/{slug}` | Карточка + `similar` |
 | GET | `/api/facets` | Агрегаты фильтров |
@@ -78,41 +82,30 @@ docker compose --env-file .env exec php bash -lc "cd /var/www/api && composer in
 | GET | `/api/news/{slug}` | Новость |
 | GET | `/api/partners` | Партнёры |
 | GET | `/api/pages/{slug}` | about, contacts, privacy |
-| GET | `/api/main-page` | Главная (hero, подборка, партнёры, FAB, преимущества) |
-| POST | `/api/leads` | Создание лида |
+| GET | `/api/main-page` | Блоки главной + FAB |
+| POST | `/api/leads` | Создание обращения |
 
-### Формат ответа
-
-Успех:
-
-```json
-{ "data": { ... }, "meta": { "page": 1, "per_page": 12, "total": 42 } }
-```
-
-Ошибка:
-
-```json
-{ "error": "Сообщение", "errors": { "field": ["..."] } }
-```
-
-### Безопасность
+### Безопасность и устойчивость
 
 - **CORS** — белый список `CORS_ALLOW_ORIGINS`.
 - **Rate limit**: чтение API — 60 req/min/IP; `POST /api/leads` — 5 req/min/IP.
 - API **stateless** (без сессий).
 - Валидация через Symfony Validator (`LeadCreateDto` и др.).
 
-### Кеширование
+### Кеширование (прод без Redis)
 
-1. **Redis** (`a7:*`) — результаты сервисов/репозиториев, TTL 300 с (каталог/facets/карточки).
-2. **HTTP** — `Cache-Control: public`, `max-age=300` (600 для каталога и main-page), **ETag**, поддержка **304** при `If-None-Match`.
-3. **Инвалидация** — при CRUD в Filament (`ApiCacheInvalidator`) сбрасываются ключи `properties:list*`, `property:{slug}`, `properties:facets`, `news:*`, `partners`, `pages:*`, `main-page`.
+1. **Filesystem** — прикладной кэш ответов/выборок (`ApiCacheService`), TTL ~300 с.
+2. **HTTP** — `Cache-Control: public`, `max-age=300` (600 для каталога и main-page), **ETag**, **304**.
+3. **Инвалидация** — TTL и/или HTTP purge из Filament (`ApiCacheInvalidator` → внутренний endpoint API).
+4. **Изображения / статика** — долгоживущий `Cache-Control` через `.htaccess` на хостинге.
+
+Полный чек-лист AC-10: [`CACHE.md`](CACHE.md).
 
 ### Лиды и почта
 
 1. `POST /api/leads` → запись в БД → **201** `{ "data": { "id": 1 } }`.
-2. Письмо — **асинхронно** (`SendLeadEmailMessage` → Redis Messenger).
-3. Воркер: контейнер `a7_prod_messenger`.
+2. Письмо — **синхронно** на проде (`MESSENGER_TRANSPORT_DSN=sync://`); запись в БД приоритетнее SMTP.
+3. Локально допустим async через Redis Messenger + контейнер `a7_prod_messenger`.
 
 ### «Похожие» (BR-04)
 
@@ -136,11 +129,12 @@ docker compose --env-file .env exec php bash -lc "cd /var/www/api && composer in
 
 ### Геокодирование
 
-При сохранении объекта: если есть адрес и нет координат — запрос к Nominatim, результат кешируется в Redis на 24 ч.
+При сохранении объекта: если есть адрес и нет координат — запрос к Nominatim; результат кешируется **файловым** кэшем Laravel (`CACHE_STORE=file`) на 24 ч.
 
 ### Очереди Laravel
 
-Контейнер `a7_prod_queue` — `php artisan queue:work redis` (задачи админки при необходимости).
+На проде — `sync` (или `database` при необходимости).  
+Локально контейнер `a7_prod_queue` может использовать Redis — только для dev.
 
 ---
 
@@ -175,10 +169,11 @@ curl -s -X POST http://api.a7.local:18080/api/leads \
 ## REG.RU (прод)
 
 - Три PHP-приложения: `api/public`, `admin/public`, статика фронта.
-- PostgreSQL и Redis — услуги хостинга или VPS.
-- Воркеры: systemd/supervisor для `messenger:consume` и `queue:work`.
+- **PostgreSQL** — услуга хостинга / внешняя БД. **Redis не требуется.**
+- Почта: SMTP из панели REG.RU; Messenger `sync://` (воркер не обязателен).
 - HTTPS обязателен для админки.
 - Секреты только в `.env` на сервере, не в Git.
+- Кэш страниц и картинок — см. [`CACHE.md`](CACHE.md). Опционально Заказчик может включить Cloudflare Free перед доменом.
 
 ---
 
@@ -187,14 +182,9 @@ curl -s -X POST http://api.a7.local:18080/api/leads \
 ```
 api/src/
   Controller/Api/     # HTTP
-  Entity/             # Doctrine (read/write leads)
-  Service/            # Бизнес-логика + кеш
-  Message/            # Messenger
+  Entity/             # Doctrine
+  Service/            # бизнес-логика
+  Infrastructure/     # Cache, Mail, …
   EventSubscriber/    # HTTP cache, rate limit, errors
-
-admin/app/
-  Filament/Resources/
-  Models/
-  Policies/
-  Services/           # ApiCacheInvalidator, GeocoderService
+  MessageHandler/     # лиды / почта
 ```

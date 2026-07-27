@@ -1,6 +1,7 @@
 import { ApiError, type ApiErrorBody } from '@/types/api'
 
-const GET_CACHE_TTL = 5 * 60 * 1000
+/** Short in-tab memo only — never longer than admin→site freshness needs. */
+const GET_CACHE_TTL = 15 * 1000
 const getCache = new Map<string, { expiresAt: number; value: unknown }>()
 
 /** Symfony API lives under `/api`; env may omit the suffix (see docker-compose). */
@@ -36,14 +37,15 @@ export async function apiRequest<T>(
     headers.set('Content-Type', 'application/json')
   }
 
+  // Bypass browser HTTP cache (API sends max-age/ETag; stale empty lists otherwise).
   const response = await fetch(url, {
     ...init,
     headers,
-    cache: init.method && init.method !== 'GET' ? 'no-store' : 'default',
+    cache: 'no-store',
   })
 
   if (response.status === 304) {
-    return {} as T
+    throw new ApiError(304, { error: 'Устаревший кэш ответа API' })
   }
 
   const body = await parseJson<T & ApiErrorBody>(response)
@@ -57,6 +59,10 @@ export async function apiRequest<T>(
   }
 
   return body as T
+}
+
+export function clearApiGetCache() {
+  getCache.clear()
 }
 
 export function apiGet<T>(path: string, query?: Record<string, string | number | undefined>) {

@@ -23,7 +23,9 @@ final class PropertyRepository extends ServiceEntityRepository
         return $this->createQueryBuilder('p')
             ->andWhere('p.publishedAt IS NOT NULL')
             ->andWhere('p.publishedAt <= :now')
-            ->setParameter('now', $now);
+            ->andWhere('p.propertyType = :retailType')
+            ->setParameter('now', $now)
+            ->setParameter('retailType', 'retail');
     }
 
     public function findPublishedBySlug(string $slug, \DateTimeImmutable $now): ?Property

@@ -4,6 +4,7 @@ namespace App\Filament\Resources;
 
 use App\Filament\Resources\PropertyResource\Pages;
 use App\Models\Property;
+use App\Models\PropertyImage;
 use App\Services\GeocoderService;
 use Filament\Forms;
 use Filament\Forms\Form;
@@ -11,6 +12,7 @@ use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class PropertyResource extends Resource
@@ -44,20 +46,13 @@ class PropertyResource extends Resource
                                 }
                             }),
                         Forms\Components\TextInput::make('slug')
-                            ->label('URL (slug)')
+                            ->label('Адрес страницы (slug)')
                             ->required()
                             ->maxLength(255)
                             ->unique(ignoreRecord: true),
-                        Forms\Components\Select::make('property_type')
-                            ->label('Тип помещения')
-                            ->options([
-                                'office' => 'Офис',
-                                'retail' => 'Торговое',
-                                'warehouse' => 'Склад',
-                                'industrial' => 'Производство',
-                                'other' => 'Другое',
-                            ])
-                            ->required(),
+                        Forms\Components\Hidden::make('property_type')
+                            ->default('retail')
+                            ->dehydrated(),
                         Forms\Components\TextInput::make('city')
                             ->label('Город')
                             ->required(),
@@ -70,7 +65,7 @@ class PropertyResource extends Resource
                             ->required()
                             ->minValue(1),
                         Forms\Components\TextInput::make('rent_monthly')
-                            ->label('Аренда, ₽/мес')
+                            ->label('Аренда, ₽/мес (МАП)')
                             ->numeric()
                             ->minValue(0),
                         Forms\Components\Textarea::make('rent_terms')
@@ -111,34 +106,45 @@ class PropertyResource extends Resource
                     ]),
                 Forms\Components\Section::make('Галерея')
                     ->schema([
-                        Forms\Components\Repeater::make('images')
+                        Forms\Components\FileUpload::make('gallery')
                             ->label('Фотографии')
-                            ->relationship()
-                            ->schema([
-                                Forms\Components\FileUpload::make('file_path')
-                                    ->label('Файл')
-                                    ->image()
-                                    ->directory('properties')
-                                    ->required(),
-                                Forms\Components\TextInput::make('sort_order')
-                                    ->label('Порядок')
-                                    ->numeric()
-                                    ->default(0),
-                                Forms\Components\TextInput::make('alt')
-                                    ->label('Alt')
-                                    ->maxLength(255),
-                            ])
-                            ->orderColumn('sort_order')
-                            ->defaultItems(0)
-                            ->collapsible(),
+                            ->helperText('Выберите сразу несколько файлов. Перетаскивайте превью, чтобы задать порядок показа.')
+                            ->image()
+                            ->multiple()
+                            ->reorderable()
+                            ->appendFiles()
+                            ->directory('properties')
+                            ->disk('public')
+                            ->imagePreviewHeight('160')
+                            ->panelLayout('grid')
+                            ->columnSpanFull(),
                     ]),
-                Forms\Components\Section::make('SEO')
+                Forms\Components\Section::make('Планировка и презентация')
+                    ->schema([
+                        Forms\Components\FileUpload::make('floor_plan_path')
+                            ->label('Планировка')
+                            ->helperText('Изображение планировки. Открывается во всплывающем окне на сайте.')
+                            ->image()
+                            ->directory('properties/plans')
+                            ->disk('public')
+                            ->imagePreviewHeight('200'),
+                        Forms\Components\FileUpload::make('presentation_path')
+                            ->label('Презентация (PDF)')
+                            ->helperText('PDF-файл. На сайте откроется в новой вкладке.')
+                            ->acceptedFileTypes(['application/pdf'])
+                            ->directory('properties/presentations')
+                            ->disk('public')
+                            ->downloadable()
+                            ->openable(),
+                    ])
+                    ->columns(2),
+                Forms\Components\Section::make('Поисковая оптимизация')
                     ->schema([
                         Forms\Components\TextInput::make('meta_title')
-                            ->label('Meta title')
+                            ->label('SEO-заголовок')
                             ->maxLength(255),
                         Forms\Components\Textarea::make('meta_description')
-                            ->label('Meta description')
+                            ->label('SEO-описание')
                             ->rows(2),
                     ])
                     ->columns(1),
@@ -161,19 +167,14 @@ class PropertyResource extends Resource
                 Tables\Columns\TextColumn::make('area_m2')
                     ->label('м²')
                     ->sortable(),
-                Tables\Columns\IconColumn::make('published_at')
-                    ->label('Опубликован')
-                    ->boolean()
-                    ->getStateUsing(fn (Property $record): bool => $record->isPublished()),
-                Tables\Columns\TextColumn::make('creator.name')
-                    ->label('Автор')
-                    ->toggleable(),
                 Tables\Columns\TextColumn::make('updated_at')
                     ->label('Обновлён')
                     ->dateTime('d.m.Y H:i')
                     ->sortable(),
             ])
             ->defaultSort('updated_at', 'desc')
+            ->emptyStateHeading('Нет объектов')
+            ->emptyStateDescription('Создайте первый объект, чтобы начать работу.')
             ->filters([
                 Tables\Filters\TernaryFilter::make('published')
                     ->label('Публикация')
@@ -223,7 +224,7 @@ class PropertyResource extends Resource
 
     public static function getEloquentQuery(): Builder
     {
-        return parent::getEloquentQuery()->with(['creator', 'images']);
+        return parent::getEloquentQuery()->with(['images']);
     }
 
     public static function geocodeFormData(array $data): array
@@ -248,5 +249,50 @@ class PropertyResource extends Resource
         }
 
         return $data;
+    }
+
+    /**
+     * @param  list<string>|array<int|string, string>  $paths
+     */
+    public static function syncGalleryImages(Property $property, array $paths): void
+    {
+        $paths = array_values(array_filter(
+            array_map(static fn (mixed $path): ?string => is_string($path) ? $path : null, $paths),
+        ));
+
+        $existingByPath = $property->images()->get()->keyBy('file_path');
+        $keptIds = [];
+
+        foreach ($paths as $index => $path) {
+            /** @var PropertyImage|null $image */
+            $image = $existingByPath->get($path);
+
+            if ($image) {
+                $image->update(['sort_order' => $index]);
+                $keptIds[] = $image->id;
+
+                continue;
+            }
+
+            $created = $property->images()->create([
+                'file_path' => $path,
+                'sort_order' => $index,
+                'alt' => $property->title,
+            ]);
+            $keptIds[] = $created->id;
+        }
+
+        $toDeleteQuery = $property->images();
+
+        if ($keptIds !== []) {
+            $toDeleteQuery->whereNotIn('id', $keptIds);
+        }
+
+        $toDeleteQuery->get()->each(function (PropertyImage $image): void {
+            if (filled($image->file_path)) {
+                Storage::disk('public')->delete($image->file_path);
+            }
+            $image->delete();
+        });
     }
 }

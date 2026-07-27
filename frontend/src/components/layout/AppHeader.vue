@@ -76,7 +76,7 @@ watch(
           src="/brand/a7-logo-dark.png"
           alt="А7"
           width="300"
-          height="300"
+          height="234"
         />
         <span class="header__logo-text">Коммерческая аренда</span>
       </RouterLink>

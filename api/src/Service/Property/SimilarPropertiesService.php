@@ -100,6 +100,9 @@ final readonly class SimilarPropertiesService
     }
 
     /**
+     * Bounding-box prefilter in DQL + haversine in PHP.
+     * Avoids platform SQL funcs (acos/cos/sin/radians) which Doctrine DQL does not know.
+     *
      * @return list<Property>
      */
     private function queryWithinRadius(Property $property, \DateTimeImmutable $now, ?int $excludeId, int $radiusKm): array
@@ -107,19 +110,53 @@ final readonly class SimilarPropertiesService
         $lat = (float) $property->getLatitude();
         $lng = (float) $property->getLongitude();
 
+        // ~111 km per degree latitude; longitude shrinks by cos(lat)
+        $deltaLat = $radiusKm / 111.0;
+        $cosLat = cos(deg2rad($lat));
+        $deltaLng = $cosLat > 0.00001 ? $radiusKm / (111.0 * $cosLat) : 180.0;
+
         $qb = $this->baseQuery($now, $excludeId);
         $qb->andWhere('p.latitude IS NOT NULL')
             ->andWhere('p.longitude IS NOT NULL')
-            ->andWhere(
-                '(6371 * acos(LEAST(1.0, cos(radians(:lat)) * cos(radians(CAST(p.latitude AS float))) * cos(radians(CAST(p.longitude AS float)) - radians(:lng)) + sin(radians(:lat)) * sin(radians(CAST(p.latitude AS float)))))) <= :radius',
-            )
-            ->setParameter('lat', $lat)
-            ->setParameter('lng', $lng)
-            ->setParameter('radius', $radiusKm)
+            ->andWhere('p.latitude BETWEEN :latMin AND :latMax')
+            ->andWhere('p.longitude BETWEEN :lngMin AND :lngMax')
+            ->setParameter('latMin', $lat - $deltaLat)
+            ->setParameter('latMax', $lat + $deltaLat)
+            ->setParameter('lngMin', $lng - $deltaLng)
+            ->setParameter('lngMax', $lng + $deltaLng)
             ->orderBy('p.publishedAt', 'DESC')
-            ->setMaxResults(self::MAX_COUNT);
+            ->setMaxResults(self::MAX_COUNT * 3);
 
-        return $qb->getQuery()->getResult();
+        /** @var list<Property> $candidates */
+        $candidates = $qb->getQuery()->getResult();
+
+        $within = [];
+        foreach ($candidates as $candidate) {
+            $cLat = $candidate->getLatitude();
+            $cLng = $candidate->getLongitude();
+            if (null === $cLat || null === $cLng) {
+                continue;
+            }
+            if ($this->haversineKm($lat, $lng, (float) $cLat, (float) $cLng) <= $radiusKm) {
+                $within[] = $candidate;
+            }
+            if (\count($within) >= self::MAX_COUNT) {
+                break;
+            }
+        }
+
+        return $within;
+    }
+
+    private function haversineKm(float $lat1, float $lng1, float $lat2, float $lng2): float
+    {
+        $earthRadiusKm = 6371.0;
+        $dLat = deg2rad($lat2 - $lat1);
+        $dLng = deg2rad($lng2 - $lng1);
+        $a = sin($dLat / 2) ** 2
+            + cos(deg2rad($lat1)) * cos(deg2rad($lat2)) * sin($dLng / 2) ** 2;
+
+        return 2 * $earthRadiusKm * asin(min(1.0, sqrt($a)));
     }
 
     private function baseQuery(\DateTimeImmutable $now, ?int $excludeId): QueryBuilder

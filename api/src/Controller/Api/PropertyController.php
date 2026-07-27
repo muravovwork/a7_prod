@@ -26,7 +26,6 @@ final class PropertyController
         $filters = [
             'city' => $request->query->get('city'),
             'district' => $request->query->get('district'),
-            'property_type' => $request->query->get('property_type'),
             'area_min' => $request->query->has('area_min') ? (float) $request->query->get('area_min') : null,
             'area_max' => $request->query->has('area_max') ? (float) $request->query->get('area_max') : null,
             'rent_min' => $request->query->has('rent_min') ? (int) $request->query->get('rent_min') : null,

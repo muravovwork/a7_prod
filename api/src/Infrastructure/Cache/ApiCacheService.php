@@ -4,21 +4,21 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\Cache;
 
-use Symfony\Component\Cache\Adapter\RedisAdapter;
+use Symfony\Component\Cache\Adapter\FilesystemAdapter;
 
 /**
- * Application cache keys shared with Laravel admin (prefix a7:).
+ * Filesystem-backed API response cache for shared hosting environments.
+ *
+ * Cache keys may use ":" for readability; reserved PSR-6 characters are normalized.
  */
 final readonly class ApiCacheService
 {
-    private const PREFIX = 'a7:';
-
-    private \Redis|\Relay\Relay $redis;
+    private FilesystemAdapter $cache;
 
     public function __construct(
-        string $redisUrl,
+        string $cacheDirectory,
     ) {
-        $this->redis = RedisAdapter::createConnection($redisUrl);
+        $this->cache = new FilesystemAdapter('a7_api', 0, $cacheDirectory);
     }
 
     /**
@@ -30,26 +30,27 @@ final readonly class ApiCacheService
      */
     public function get(string $key, callable $callback, int $ttl = 300): mixed
     {
-        $fullKey = self::PREFIX.$key;
-        $raw = $this->redis->get($fullKey);
-        if (false !== $raw && null !== $raw) {
-            return unserialize($raw, ['allowed_classes' => true]);
+        $item = $this->cache->getItem($this->normalizeKey($key));
+        if ($item->isHit()) {
+            return $item->get();
         }
 
         $value = $callback();
-        $this->redis->setex($fullKey, $ttl, serialize($value));
+        $item->set($value);
+        $item->expiresAfter($ttl);
+        $this->cache->save($item);
 
         return $value;
     }
 
     public function delete(string $key): void
     {
-        $this->redis->del(self::PREFIX.$key);
+        $this->cache->deleteItem($this->normalizeKey($key));
     }
 
     public function invalidatePropertiesList(): void
     {
-        $this->deleteByPrefix('properties:list');
+        $this->deleteByPrefix('properties.list');
     }
 
     public function invalidateFacets(): void
@@ -57,26 +58,38 @@ final readonly class ApiCacheService
         $this->delete('properties:facets');
     }
 
-    public function invalidateProperty(string $slug): void
+    public function invalidateProperty(?string $slug = null): void
     {
-        $this->delete('property:'.$slug);
+        if (null !== $slug && '' !== $slug) {
+            $this->delete('property:'.$slug);
+        } else {
+            $this->deleteByPrefix('property.');
+        }
         $this->invalidatePropertiesList();
         $this->invalidateFacets();
+        // Featured cards on homepage are embedded in main-page payload.
+        $this->invalidateMainPage();
     }
 
     public function invalidateNews(): void
     {
-        $this->deleteByPrefix('news:');
+        $this->deleteByPrefix('news.');
     }
 
     public function invalidatePartners(): void
     {
         $this->delete('partners');
+        // Partners block is embedded in main-page payload.
+        $this->invalidateMainPage();
     }
 
-    public function invalidatePage(string $slug): void
+    public function invalidatePage(?string $slug = null): void
     {
-        $this->delete('pages:'.$slug);
+        if (null !== $slug && '' !== $slug) {
+            $this->delete('pages:'.$slug);
+        } else {
+            $this->deleteByPrefix('pages.');
+        }
     }
 
     public function invalidateMainPage(): void
@@ -86,28 +99,29 @@ final readonly class ApiCacheService
 
     public function invalidateAll(): void
     {
-        $this->invalidatePropertiesList();
-        $this->invalidateFacets();
-        $this->invalidateNews();
-        $this->invalidatePartners();
-        $this->invalidateMainPage();
-        $this->deleteByPrefix('property:');
-        $this->deleteByPrefix('pages:');
+        $this->cache->clear();
     }
 
     private function deleteByPrefix(string $prefix): void
     {
-        $pattern = self::PREFIX.$prefix.'*';
-        $iterator = null;
+        // FilesystemAdapter has no efficient prefix delete; clear namespace.
+        $this->cache->clear();
+    }
 
-        do {
-            $keys = $this->redis->scan($iterator, $pattern, 100);
-            if (false === $keys) {
-                break;
-            }
-            if ([] !== $keys) {
-                $this->redis->del(...$keys);
-            }
-        } while (0 !== $iterator);
+    /**
+     * PSR-6 / Symfony Cache forbids "{}()/\@:".
+     */
+    private function normalizeKey(string $key): string
+    {
+        return strtr($key, [
+            '{' => '.',
+            '}' => '.',
+            '(' => '.',
+            ')' => '.',
+            '/' => '.',
+            '\\' => '.',
+            '@' => '.',
+            ':' => '.',
+        ]);
     }
 }

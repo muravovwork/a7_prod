@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"/>
+  <title>Коммерческое предложение на разработку MVP веб-портала аренды коммерческой недвижимости</title>
+  <style>
+@page {
+  size: A4;
+  margin: 18mm 16mm 22mm 16mm;
+  @bottom-center {
+    content: "стр. " counter(page) " из " counter(pages);
+    font-family: "Noto Serif", "DejaVu Serif", "Liberation Serif", Times, serif;
+    font-size: 9pt;
+    color: #444;
+  }
+}
+* { box-sizing: border-box; }
+html, body {
+  font-family: "Noto Serif", "DejaVu Serif", "Liberation Serif", Times, "Times New Roman", serif;
+  font-size: 11pt;
+  line-height: 1.45;
+  color: #111;
+  background: #fff;
+}
+.cover {
+  border: 1.5pt solid #111;
+  padding: 18pt 16pt;
+  margin-bottom: 18pt;
+}
+.cover .kind {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 10pt;
+  margin: 0 0 8pt 0;
+  text-align: center;
+}
+.cover h1 {
+  font-size: 14pt;
+  margin: 0 0 10pt 0;
+  line-height: 1.3;
+  text-align: center;
+}
+.cover .meta {
+  font-size: 10pt;
+  margin: 0;
+  text-align: center;
+}
+h1 { font-size: 14pt; margin: 18pt 0 10pt; page-break-after: avoid; }
+h2 { font-size: 12.5pt; margin: 16pt 0 8pt; page-break-after: avoid; border-bottom: 0.6pt solid #333; padding-bottom: 3pt; }
+h3 { font-size: 11.5pt; margin: 12pt 0 6pt; page-break-after: avoid; }
+h4 { font-size: 11pt; margin: 10pt 0 5pt; page-break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+ul, ol { margin: 6pt 0 10pt 18pt; padding: 0; }
+li { margin: 2pt 0; }
+hr {
+  border: none;
+  border-top: 0.6pt solid #999;
+  margin: 14pt 0;
+}
+strong { font-weight: 700; }
+code, pre {
+  font-family: "Noto Sans Mono", "DejaVu Sans Mono", "Liberation Mono", monospace;
+  font-size: 9.5pt;
+}
+code {
+  background: #f4f4f4;
+  padding: 0 3pt;
+  border: 0.4pt solid #ddd;
+}
+pre {
+  background: #f7f7f7;
+  border: 0.6pt solid #ccc;
+  padding: 8pt;
+  white-space: pre-wrap;
+  page-break-inside: avoid;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8pt 0 12pt;
+  font-size: 9.5pt;
+  page-break-inside: auto;
+}
+th, td {
+  border: 0.6pt solid #333;
+  padding: 4pt 5pt;
+  vertical-align: top;
+  text-align: left;
+}
+th {
+  background: #efefef;
+  font-weight: 700;
+}
+tr { page-break-inside: avoid; }
+blockquote {
+  margin: 8pt 0;
+  padding: 4pt 10pt;
+  border-left: 2pt solid #666;
+  color: #222;
+  font-size: 10pt;
+}
+.stamp-note {
+  margin-top: 14pt;
+  padding-top: 8pt;
+  border-top: 0.6pt solid #333;
+  font-size: 9pt;
+  color: #555;
+}
+.sign-block {
+  page-break-before: always;
+  margin-top: 8pt;
+}
+.sign-table td {
+  height: 220pt;
+  padding: 12pt;
+}
+.stamp-box {
+  margin-top: 10pt;
+  width: 110pt;
+  height: 110pt;
+  border: 1.2pt dashed #666;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #777;
+  font-size: 9pt;
+  text-align: center;
+}
+</style>
+</head>
+<body>
+  <div class="cover">
+    <p class="kind">Коммерческое предложение</p>
+    <h1>Коммерческое предложение на разработку MVP веб-портала аренды коммерческой недвижимости</h1>
+    <p class="meta">Документ для подписания · формат A4 · нумерация страниц внизу</p>
+  </div>
+  <h1>Коммерческое предложение</h1>
+<p><strong>на разработку MVP веб-портала аренды коммерческой недвижимости</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Документ</strong></td>
+<td>Коммерческое предложение (КП)</td>
+</tr>
+<tr>
+<td><strong>Основание</strong></td>
+<td>Техническое задание «Публичный сайт аренды коммерческой недвижимости и сопутствующие системы (MVP)», версия <strong>1.1</strong></td>
+</tr>
+<tr>
+<td><strong>Дата</strong></td>
+<td><strong>27.07.2026</strong></td>
+</tr>
+<tr>
+<td><strong>Срок действия предложения</strong></td>
+<td><strong>30 календарных дней</strong> с даты КП либо до подписания договора — в зависимости от того, что наступит раньше</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>1. Резюме для заказчика</h2>
+<p>Предлагаем реализовать <strong>программный комплекс MVP</strong> для представления компании на рынке аренды коммерческой недвижимости: публичный сайт с каталогом и приёмом обращений, публичный backend-API и административную панель для оперативного наполнения контента.</p>
+<table>
+<thead>
+<tr>
+<th>Показатель</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Стоимость работ (фиксированная)</strong></td>
+<td><strong>450 000 ₽</strong></td>
+</tr>
+<tr>
+<td><strong>Порядок оплаты</strong></td>
+<td>Аванс <strong>50 000 ₽</strong> в течение 5 банковских дней с даты договора; окончательный расчёт <strong>400 000 ₽</strong> в течение 5 банковских дней после Акта сдачи-приёмки</td>
+</tr>
+<tr>
+<td><strong>Налоги / НДС</strong></td>
+<td>Цена <strong>окончательная</strong>. Если Исполнитель не является плательщиком НДС (УСН без НДС и т.п.) — НДС <strong>не выделяется и не начисляется сверху</strong>. Если режим Исполнителя изменится, цена для Заказчика <strong>не увеличивается</strong></td>
+</tr>
+<tr>
+<td><strong>Срок реализации</strong></td>
+<td><strong>≈ 4–5 недель</strong> с даты старта</td>
+</tr>
+<tr>
+<td><strong>Старт / сдача (по проекту договора)</strong></td>
+<td><strong>01.08.2026</strong> → сдача на staging <strong>01.09.2026</strong></td>
+</tr>
+<tr>
+<td><strong>Модель поставки</strong></td>
+<td>Поэтапная, с промежуточной демонстрацией (<strong>19.08.2026</strong>) и приёмкой по критериям ТЗ</td>
+</tr>
+<tr>
+<td><strong>Исключительные права</strong></td>
+<td>Переходят Заказчику с даты <strong>Акта сдачи-приёмки</strong> (не зависят от факта оплаты; оплата — встречное обязательство)</td>
+</tr>
+</tbody>
+</table>
+<p>Решение закрывает бизнес-цели MVP: подбор объектов (G-01), имидж и доверие (G-02), сохранение лидов (G-03), управление контентом (G-04), базовая SEO-готовность (G-05).</p>
+<hr />
+<h2>2. Понимание задачи и ожидаемый результат</h2>
+<h3>2.1. Бизнес-контекст</h3>
+<p>Заказчику требуется <strong>единая цифровая витрина</strong> только по направлению <strong>аренды</strong> коммерческой недвижимости (продажа, личные кабинеты арендаторов и брокеров в MVP <strong>не предусматриваются</strong>). Пользователь сайта — неавторизованный гость; сотрудники компании работают в отдельной админ-панели с разграничением ролей.</p>
+<h3>2.2. Состав поставки (Scope MVP)</h3>
+<p>В рамках фиксированной стоимости <strong>450 000 ₽</strong> исполнитель поставляет:</p>
+<table>
+<thead>
+<tr>
+<th>№</th>
+<th>Компонент</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Публичный сайт</strong> (<code>domain.ru</code>)</td>
+<td>Vue 3: маршруты, UI, вызовы API, SEO-обвязка, адаптив</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Публичный API</strong> (<code>api.domain.ru</code>)</td>
+<td>Symfony: чтение каталога, facets, контент, приём лидов, геоданные, почта, кэш</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Админ-панель</strong> (<code>admin.domain.ru</code>)</td>
+<td>Laravel + Filament: CRUD, модерация публикации, обращения, пользователи</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Интеграции MVP</strong></td>
+<td>SMTP при создании лида; Яндекс.Карты на карточке объекта</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Ввод</strong></td>
+<td>Развёртывание на staging для приёмки; краткая инструкция оператора</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Принцип данных (P-01):</strong> на продакшене динамический контент для гостя поступает <strong>только из API/БД</strong>, без статических заглушек во фронтенде.</p>
+<h3>2.3. Целевой технологический стек</h3>
+<table>
+<thead>
+<tr>
+<th>Слой</th>
+<th>Технология</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Публичный фронтенд</td>
+<td>Vue 3</td>
+</tr>
+<tr>
+<td>Публичный API</td>
+<td>Symfony</td>
+</tr>
+<tr>
+<td>Админ-панель</td>
+<td>Laravel + Filament</td>
+</tr>
+<tr>
+<td>СУБД, кэш, медиа, инфраструктура</td>
+<td>PostgreSQL (или согласованная СУБД хостинга); <strong>файловый кэш API + HTTP-заголовки</strong>; медиа на диске хостинга; CDN/Cloudflare — опционально у Заказчика</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>3. Детализация объёма работ</h2>
+<p>Нумерация требований соответствует ТЗ v1.1 (FR-<em>, BR-</em>, AC-*).</p>
+<h3>3.1. Этап 1. Аналитика и проектирование — <strong>50 000 ₽</strong></h3>
+<table>
+<thead>
+<tr>
+<th>Работы</th>
+<th>Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Модель данных (объект, новости, партнёры, лиды, FAB, контент страниц)</td>
+<td>Схема сущностей / миграции</td>
+</tr>
+<tr>
+<td>Спецификация публичного API</td>
+<td>Контракт эндпоинтов</td>
+</tr>
+<tr>
+<td>UX ключевых экранов</td>
+<td>Реализация по материалам заказчика</td>
+</tr>
+<tr>
+<td>План кэша (filesystem + HTTP)</td>
+<td><code>docs/CACHE.md</code> / NFR-PERF-01 … 04</td>
+</tr>
+</tbody>
+</table>
+<p><em>Срок: 3–5 р.д. (01.08–05.08.2026).</em></p>
+<h3>3.2. Этап 2. Публичный API (Symfony) — <strong>125 000 ₽</strong></h3>
+<table>
+<thead>
+<tr>
+<th>Блок</th>
+<th>Содержание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Каталог и объект</strong></td>
+<td>Список, facets, деталь, фильтры, пагинация, только опубликованные (BR-01, BR-03)</td>
+</tr>
+<tr>
+<td><strong>«Похожие»</strong></td>
+<td>Район+город → город → радиус (FR-PUB-046 … 048)</td>
+</tr>
+<tr>
+<td><strong>Facets</strong></td>
+<td>Агрегация по опубликованным объектам (BR-02)</td>
+</tr>
+<tr>
+<td><strong>Новости, партнёры, FAB, контент</strong></td>
+<td><code>/news</code>, <code>/partners</code>, FAB через <code>/main-page</code> или <code>/contact-widget</code>, <code>/pages/{slug}</code></td>
+</tr>
+<tr>
+<td><strong>Лиды</strong></td>
+<td><code>POST /leads</code>: валидация, БД, rate limit, 201/422</td>
+</tr>
+<tr>
+<td><strong>Почта</strong></td>
+<td>Уведомление из env; БД приоритетнее SMTP; <strong>синхронная</strong> отправка в рамках HTTP-запроса</td>
+</tr>
+<tr>
+<td><strong>Геоданные</strong></td>
+<td>Координаты и/или геокодирование в админке</td>
+</tr>
+<tr>
+<td><strong>Кэш</strong></td>
+<td>Filesystem + HTTP Cache-Control/ETag; TTL и/или HTTP purge из админки</td>
+</tr>
+<tr>
+<td><strong>Безопасность</strong></td>
+<td>CORS, лиды наружу не отдаются, rate limit, health-check</td>
+</tr>
+</tbody>
+</table>
+<p><em>Срок: ≈ 05.08–17.08.2026 (параллельно с админкой).</em></p>
+<h3>3.3. Этап 3. Админ-панель (Filament) — <strong>95 000 ₽</strong></h3>
+<table>
+<thead>
+<tr>
+<th>Раздел</th>
+<th>Функции</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Авторизация</strong></td>
+<td>Вход, выход, восстановление пароля (Filament)</td>
+</tr>
+<tr>
+<td><strong>Объекты / новости / партнёры / FAB / страницы / главная</strong></td>
+<td>CRUD по ТЗ §8; блоки главной (hero, преимущества)</td>
+</tr>
+<tr>
+<td><strong>Обращения</strong></td>
+<td>Список, фильтры, карточка read-only</td>
+</tr>
+<tr>
+<td><strong>Пользователи</strong></td>
+<td>Администратор / Менеджер (BR-01)</td>
+</tr>
+</tbody>
+</table>
+<p><em>Срок: ≈ 05.08–16.08.2026.</em></p>
+<h3>3.4. Этап 4. Публичный сайт (Vue 3) — <strong>140 000 ₽</strong></h3>
+<p>Маршруты, Hero, каталог, карточка (галерея, карта, «Похожие», форма), новости, CMS-страницы, FAB, SEO (<code>sitemap.xml</code>, <code>robots.txt</code>), адаптив 360/768/1280 — по ТЗ §5–6 и AC-01…AC-09.</p>
+<p><em>Срок: ≈ 14.08–29.08.2026.</em></p>
+<h3>3.5. Этап 5. Интеграция и ввод — <strong>40 000 ₽</strong></h3>
+<p>Сквозная интеграция, деплой на staging, проверка AC-01…AC-10, наполнение из материалов Заказчика (или демо-набор), инструкция оператора.</p>
+<p><em>Срок: ≈ 29.08–01.09.2026.</em></p>
+<hr />
+<h2>4. Сводная смета</h2>
+<table>
+<thead>
+<tr>
+<th>№</th>
+<th>Этап</th>
+<th style="text-align: right;">Стоимость, ₽</th>
+<th style="text-align: right;">Доля</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Аналитика и проектирование</td>
+<td style="text-align: right;">50 000</td>
+<td style="text-align: right;">11%</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Публичный API (Symfony)</td>
+<td style="text-align: right;">125 000</td>
+<td style="text-align: right;">28%</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Админ-панель (Filament)</td>
+<td style="text-align: right;">95 000</td>
+<td style="text-align: right;">21%</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Публичный сайт (Vue 3)</td>
+<td style="text-align: right;">140 000</td>
+<td style="text-align: right;">31%</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Интеграция, тестирование, ввод</td>
+<td style="text-align: right;">40 000</td>
+<td style="text-align: right;">9%</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Итого</strong></td>
+<td style="text-align: right;"><strong>450 000</strong></td>
+<td style="text-align: right;"><strong>100%</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Изменение scope — дополнительным соглашением.</p>
+<p><strong>Оплата (проект договора):</strong> аванс <strong>50 000 ₽</strong> при старте; <strong>400 000 ₽</strong> после Акта сдачи-приёмки.</p>
+<hr />
+<h2>5. Календарный план</h2>
+<table>
+<thead>
+<tr>
+<th>Этап</th>
+<th>Срок</th>
+<th>Зависимости</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Проектирование</td>
+<td>3–5 р.д.</td>
+<td>Старт, материалы</td>
+</tr>
+<tr>
+<td>API + админка</td>
+<td>параллельно ≈ до 17.08</td>
+<td>Модель данных</td>
+</tr>
+<tr>
+<td>Frontend</td>
+<td>≈ до 29.08</td>
+<td>Основные API</td>
+</tr>
+<tr>
+<td>Интеграция и сдача</td>
+<td>до <strong>01.09.2026</strong></td>
+<td>Staging, SMTP, ключ карт</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Контрольные даты:</strong> старт <strong>01.08.2026</strong> · промежуточная сдача <strong>19.08.2026</strong> · итоговая сдача <strong>01.09.2026</strong> · окно акта до <strong>≈15.09.2026</strong>.</p>
+<p><em>Допускается частичное параллельное выполнение API, админки и фронта после этапа проектирования.</em></p>
+<hr />
+<h2>6. Критерии приёмки</h2>
+<p>По разделу 12 ТЗ v1.1 на согласованном staging:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Кратко</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AC-01</td>
+<td>Маршруты п. 5.1, навигация без «битых» ссылок</td>
+</tr>
+<tr>
+<td>AC-02</td>
+<td>Каталог: фильтры, facets, URL, пагинация</td>
+</tr>
+<tr>
+<td>AC-03</td>
+<td>Карточка: галерея, Яндекс.Карта, «Похожие», форма</td>
+</tr>
+<tr>
+<td>AC-04</td>
+<td>Главная: Hero → каталог, подборка, партнёры, FAB</td>
+</tr>
+<tr>
+<td>AC-05</td>
+<td>Лиды: БД + UX; письмо — при предоставленном SMTP</td>
+</tr>
+<tr>
+<td>AC-06–07</td>
+<td>Обращения, роли</td>
+</tr>
+<tr>
+<td>AC-08</td>
+<td>SEO: meta, sitemap, robots</td>
+</tr>
+<tr>
+<td>AC-09</td>
+<td>Адаптив 360 / 768 / 1280</td>
+</tr>
+<tr>
+<td>AC-10</td>
+<td>Кэш HTTP + filesystem + изображения по <code>docs/CACHE.md</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>7. Что входит и не входит в 450 000 ₽</h2>
+<h3>7.1. Входит</h3>
+<ul>
+<li>Три приложения в объёме ТЗ v1.1  </li>
+<li>Единая предметная БД (Laravel + Symfony)  </li>
+<li>Rate limit (+ honeypot по возможности)  </li>
+<li>Один провайдер карт (Яндекс.Карты)  </li>
+<li>Письма о лидах из конфигурации сервера  </li>
+<li>Staging для приёмки + инструкция оператора  </li>
+<li>Исправление дефектов в scope до приёмки  </li>
+</ul>
+<h3>7.2. Не входит</h3>
+<table>
+<thead>
+<tr>
+<th>Исключение</th>
+<th>Комментарий</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Продажа / ЛК / справочники локаций</td>
+<td>Вне MVP</td>
+</tr>
+<tr>
+<td>Дизайн «с нуля»</td>
+<td>По материалам Заказчика</td>
+</tr>
+<tr>
+<td>Контент (тексты, фото)</td>
+<td>Готовит Заказчик; без материалов — демо-набор для AC</td>
+</tr>
+<tr>
+<td>Домен, SSL, прод-хостинг под финальный бренд</td>
+<td>Заказчик / отдельно</td>
+</tr>
+<tr>
+<td>Платный CDN, object storage</td>
+<td>Вне MVP; кэш — filesystem + HTTP на хостинге</td>
+</tr>
+<tr>
+<td>Ключи карт, SMTP, мониторинг 24/7</td>
+<td>Заказчик</td>
+</tr>
+<tr>
+<td>Cloudflare Free</td>
+<td>Опционально Заказчик</td>
+</tr>
+<tr>
+<td>SEO-продвижение / реклама / аналитика сверх meta</td>
+<td>Отдельно</td>
+</tr>
+<tr>
+<td>Мобильные нативные приложения</td>
+<td>Нет</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>8. Условия сотрудничества</h2>
+<h3>8.1. Роли</h3>
+<table>
+<thead>
+<tr>
+<th>Сторона</th>
+<th>Ответственность</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Исполнитель</strong></td>
+<td>Разработка, интеграции, staging, дефекты в scope</td>
+</tr>
+<tr>
+<td><strong>Заказчик</strong></td>
+<td>Материалы (§9), обратная связь, DNS/SMTP/ключи карт по запросу</td>
+</tr>
+</tbody>
+</table>
+<h3>8.2. Гарантия</h3>
+<p><strong>30 календарных дней</strong> с даты подписания акта — дефекты в scope MVP. Новый функционал — отдельно.</p>
+<h3>8.3. Интеллектуальные права</h3>
+<p>Исключительные права на код, разработанный по договору, переходят Заказчику с даты <strong>подписания Акта сдачи-приёмки</strong>. Обязательство по оплате остаётся встречным денежным обязательством (аванс 50 000 ₽ + 400 000 ₽ после акта). OSS — по своим лицензиям.</p>
+<h3>8.4. Персональные данные</h3>
+<p>Заказчик — оператор ПДн (формы лидов). Исполнитель обрабатывает технические данные в объёме, необходимом для разработки и сопровождения в период работ; политика конфиденциальности на сайте — контент Заказчика.</p>
+<hr />
+<h2>9. Материалы заказчика</h2>
+<table>
+<thead>
+<tr>
+<th>Категория</th>
+<th>Что передать</th>
+<th>Срок (договор)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Бренд, каталог, новости, партнёры, страницы, FAB</td>
+<td>См. договор, Приложение № 4</td>
+<td><strong>не позднее 05.08.2026</strong></td>
+</tr>
+<tr>
+<td>E-mail лидов, SMTP, ключ Яндекс.Карт</td>
+<td>Для AC-03 / AC-05</td>
+<td>по готовности, но до итоговой сдачи</td>
+</tr>
+</tbody>
+</table>
+<p>При отсутствии материалов — на staging допускается <strong>демо-набор</strong> только для проверки критериев приёмки.</p>
+<hr />
+<h2>10. Следующие шаги</h2>
+<ol>
+<li>Подтверждение КП.  </li>
+<li>Подписание договора (дата старта <strong>01.08.2026</strong>).  </li>
+<li>Передача материалов Заказчиком.  </li>
+<li>Промежуточная сдача <strong>19.08.2026</strong>, итоговая <strong>01.09.2026</strong>.</li>
+</ol>
+<hr />
+<h2>11. Контакты и реквизиты исполнителя</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Исполнитель</strong></td>
+<td>Индивидуальный предприниматель Муравов Алексей Анатольевич</td>
+</tr>
+<tr>
+<td><strong>ИНН</strong></td>
+<td>526106729619</td>
+</tr>
+<tr>
+<td><strong>ОГРНИП</strong></td>
+<td>326527500113133</td>
+</tr>
+<tr>
+<td><strong>Адрес</strong></td>
+<td>607684, Россия, Нижегородская обл., г. Нижний Новгород, с. Большая Ельня, ул. им. Беринга, д. 9/5</td>
+</tr>
+<tr>
+<td><strong>Р/с</strong></td>
+<td>40802810300009890383</td>
+</tr>
+<tr>
+<td><strong>Банк</strong></td>
+<td>АО «ТБанк»</td>
+</tr>
+<tr>
+<td><strong>БИК</strong></td>
+<td>044525974</td>
+</tr>
+<tr>
+<td><strong>К/с</strong></td>
+<td>30101810145250000974</td>
+</tr>
+<tr>
+<td><strong>ИНН банка</strong></td>
+<td>7710140679</td>
+</tr>
+<tr>
+<td><strong>Адрес банка</strong></td>
+<td>127287, г. Москва, ул. Хуторская 2-я, д. 38А, стр. 26</td>
+</tr>
+<tr>
+<td><strong>Телефон</strong></td>
+<td>+7 986 728-85-10</td>
+</tr>
+<tr>
+<td><strong>E-mail</strong></td>
+<td>muravovwork@yandex.ru</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><em>КП подготовлено на основании ТЗ v1.1. Не является публичной офертой до подписания договора. При расхождении с подписанным договором приоритет у договора и приложений к нему.</em></p>
+  
+<div class="sign-block">
+  <h2>ПОДПИСИ СТОРОН / МЕСТО ДЛЯ ПЕЧАТИ</h2>
+  <p>Документ составлен в двух экземплярах, имеющих одинаковую юридическую силу, по одному для каждой Стороны.</p>
+  <table class="sign-table">
+    <tr>
+      <th style="width:50%">ЗАКАЗЧИК</th>
+      <th style="width:50%">ИСПОЛНИТЕЛЬ</th>
+    </tr>
+    <tr>
+      <td>
+        <p>_______________________________</p>
+        <p style="font-size:9pt;color:#555;">(наименование)</p>
+        <p style="margin-top:14pt;">Должность: _______________________</p>
+        <p>Подпись: ___________ / ___________</p>
+        <p style="font-size:9pt;color:#555;">М.П.</p>
+        <div class="stamp-box">место<br/>для печати</div>
+        <p style="margin-top:12pt;">Дата: «___» __________ 20___ г.</p>
+      </td>
+      <td>
+        <p><strong>ИП Муравов Алексей Анатольевич</strong></p>
+        <p style="font-size:9pt;">ИНН 526106729619 · ОГРНИП 326527500113133</p>
+        <p style="margin-top:14pt;">Подпись: ___________ / Муравов А.А.</p>
+        <p style="font-size:9pt;color:#555;">М.П.</p>
+        <div class="stamp-box">место<br/>для печати</div>
+        <p style="margin-top:12pt;">Дата: «___» __________ 20___ г.</p>
+      </td>
+    </tr>
+  </table>
+</div>
+
+  <div class="stamp-note">
+    Документ подготовлен для печати и подписания. При бумажном экземпляре — подпись и печать (при наличии) на листе подписей; по соглашению Сторон — также на каждом листе.
+  </div>
+</body>
+</html>

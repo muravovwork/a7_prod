@@ -3,28 +3,24 @@ export function formatArea(value: number): string {
   return `${rounded} м²`
 }
 
-export function formatPropertyType(value: string | null | undefined): string {
-  const labels: Record<string, string> = {
-    office: 'Офис',
-    retail: 'Торговое помещение',
-    warehouse: 'Склад',
-  }
-
-  if (!value) return ''
-  return labels[value.toLowerCase()] ?? value
-}
-
-export function formatRent(value: string | number | null | undefined): string {
-  if (value === null || value === undefined || value === '') return 'По запросу'
+export function formatMoney(value: string | number | null | undefined): string {
+  if (value === null || value === undefined || value === '') return '—'
   if (typeof value === 'number' && Number.isFinite(value)) {
-    return `${new Intl.NumberFormat('ru-RU').format(value)} ₽/мес`
+    return `${new Intl.NumberFormat('ru-RU').format(value)} ₽`
   }
   const str = String(value)
   const digits = str.replace(/\D/g, '')
   if (!digits) return str
   const num = Number(digits)
   if (!Number.isFinite(num)) return str
-  return `${new Intl.NumberFormat('ru-RU').format(num)} ₽/мес`
+  return `${new Intl.NumberFormat('ru-RU').format(num)} ₽`
+}
+
+export function formatRent(value: string | number | null | undefined): string {
+  if (value === null || value === undefined || value === '') return 'По запросу'
+  const money = formatMoney(value)
+  if (money === '—') return 'По запросу'
+  return `${money}/мес`
 }
 
 export function formatDate(iso: string | null | undefined): string {

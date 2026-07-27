@@ -14,6 +14,11 @@ use Symfony\Component\Validator\Exception\ValidationFailedException;
 
 final class ApiExceptionSubscriber implements EventSubscriberInterface
 {
+    public function __construct(
+        private readonly bool $debug = false,
+    ) {
+    }
+
     public static function getSubscribedEvents(): array
     {
         return [
@@ -51,6 +56,8 @@ final class ApiExceptionSubscriber implements EventSubscriberInterface
         if ($throwable instanceof HttpExceptionInterface) {
             $status = $throwable->getStatusCode();
             $message = $throwable->getMessage() ?: Response::$statusTexts[$status] ?? 'Error';
+        } elseif ($this->debug) {
+            $message = $throwable::class.': '.$throwable->getMessage();
         }
 
         $event->setResponse(new JsonResponse(['error' => $message], $status));

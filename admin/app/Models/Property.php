@@ -21,6 +21,8 @@ class Property extends Model
         'rent_monthly',
         'rent_terms',
         'description',
+        'floor_plan_path',
+        'presentation_path',
         'characteristics',
         'latitude',
         'longitude',

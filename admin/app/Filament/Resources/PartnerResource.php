@@ -58,6 +58,8 @@ class PartnerResource extends Resource
             ])
             ->defaultSort('sort_order')
             ->reorderable('sort_order')
+            ->emptyStateHeading('Нет партнёров')
+            ->emptyStateDescription('Добавьте партнёра, чтобы показать его на сайте.')
             ->actions([
                 Tables\Actions\EditAction::make(),
                 Tables\Actions\DeleteAction::make(),

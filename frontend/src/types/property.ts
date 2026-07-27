@@ -5,7 +5,6 @@ export interface PropertyListItem {
   address_line: string
   city: string
   district: string
-  property_type: string
   area_m2: number
   rent_monthly: number | string | null
   featured_on_home: boolean
@@ -23,6 +22,8 @@ export interface PropertyDetail extends PropertyListItem {
   address_full: string | null
   rent_terms: string | null
   description: string | null
+  floor_plan_path: string | null
+  presentation_path: string | null
   characteristics: Record<string, string> | string[] | null
   latitude: number | null
   longitude: number | null
@@ -42,7 +43,6 @@ export type PropertySort =
 export interface CatalogFilters {
   city?: string
   district?: string
-  property_type?: string
   area_min?: number
   area_max?: number
   rent_min?: number

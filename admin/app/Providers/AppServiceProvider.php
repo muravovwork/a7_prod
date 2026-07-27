@@ -44,5 +44,8 @@ class AppServiceProvider extends ServiceProvider
         foreach ($this->policies as $model => $policy) {
             Gate::policy($model, $policy);
         }
+
+        \Illuminate\Support\Facades\App::setLocale(config('app.locale', 'ru'));
+        \Carbon\Carbon::setLocale(config('app.locale', 'ru'));
     }
 }
