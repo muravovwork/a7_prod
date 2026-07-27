@@ -140,12 +140,6 @@ watch(
 
 <template>
   <div class="catalog">
-    <div class="container page-intro">
-      <p class="catalog__kicker">Подбор помещений</p>
-      <h1>Каталог</h1>
-      <p class="catalog__lead">Коммерческая недвижимость в аренду, {{ resultLabel.toLowerCase() }}</p>
-    </div>
-
     <div class="container catalog__layout">
       <aside class="catalog__sidebar">
         <button
@@ -210,6 +204,7 @@ watch(
 
         <AppPagination
           v-if="!loading && !error && totalPages > 1 && !filters.street"
+          class="catalog__pagination"
           :page="filters.page ?? 1"
           :total-pages="totalPages"
           @update:page="onPageChange"
@@ -230,55 +225,7 @@ watch(
 
 <style scoped>
 .catalog {
-  padding-bottom: var(--space-16);
-}
-
-.page-intro {
-  position: relative;
-  width: min(100%, 100rem);
-  min-height: 16rem;
-  padding-top: var(--space-16);
-  padding-bottom: var(--space-12);
-  background: var(--color-ink);
-  color: var(--color-on-primary);
-}
-
-.page-intro::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: min(44%, 34rem);
-  height: 100%;
-  background: url('/images/editorial/office-hero.webp') center / cover;
-  opacity: 0.42;
-}
-
-.page-intro h1,
-.page-intro p {
-  position: relative;
-  z-index: 1;
-}
-
-.page-intro h1 {
-  color: inherit;
-  font-size: var(--text-display);
-  letter-spacing: -0.055em;
-  line-height: 0.96;
-}
-
-.catalog__kicker {
-  margin-bottom: var(--space-4);
-  color: oklch(0.78 0.02 250);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.catalog__lead {
-  color: oklch(0.84 0.012 250);
-  margin: 0;
+  padding-block: var(--space-6) var(--space-16);
 }
 
 .catalog__layout {
@@ -367,6 +314,10 @@ watch(
   display: grid;
   gap: var(--space-5);
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.catalog__pagination {
+  margin-top: var(--space-10);
 }
 
 @media (min-width: 900px) {

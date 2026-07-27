@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { inject, onMounted, ref } from 'vue'
+import { computed, inject, onMounted, ref } from 'vue'
 import { RouterLink, useRouter } from 'vue-router'
 import { fetchFacets, fetchMainPage, fetchNews } from '@/api'
 import HeroFiltersBar from '@/components/home/HeroFiltersBar.vue'
@@ -27,6 +27,10 @@ const error = ref<string | null>(null)
 const main = ref<MainPageData | null>(null)
 const facets = ref<Facets | null>(null)
 const latestNews = ref<NewsListItem[]>([])
+const partnerTrack = computed(() => {
+  const partners = main.value?.partners ?? []
+  return [...partners, ...partners]
+})
 
 const heroFilters = ref<CatalogFilters>({
   street: '',
@@ -122,18 +126,17 @@ onMounted(load)
             fetchpriority="high"
             decoding="async"
           />
-          <p class="landing-hero__visual-note">Офисы, склады и торговые площади</p>
         </div>
-      </div>
 
-      <div class="container--wide landing-search-wrap">
-        <div class="landing-search">
-          <p class="landing-search__title">Подберите площадь под задачу</p>
-          <HeroFiltersBar
-            v-model="heroFilters"
-            :facets="facets"
-            @apply="applyHeroFilters"
-          />
+        <div class="landing-search-wrap">
+          <div class="landing-search">
+            <p class="landing-search__title">Подберите площадь под задачу</p>
+            <HeroFiltersBar
+              v-model="heroFilters"
+              :facets="facets"
+              @apply="applyHeroFilters"
+            />
+          </div>
         </div>
       </div>
     </section>
@@ -175,9 +178,27 @@ onMounted(load)
           <li
             v-for="(item, idx) in main.advantages"
             :key="idx"
-            class="advantages-grid__item card-hover"
+            class="advantages-grid__item"
           >
-            <span class="advantages-grid__index">{{ String(idx + 1).padStart(2, '0') }}</span>
+            <div class="advantages-grid__top">
+              <span class="advantages-grid__icon" aria-hidden="true">
+                <svg v-if="idx === 0" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 3 19 6v5c0 4.4-3 8.4-7 10-4-1.6-7-5.6-7-10V6l7-3Z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+                <svg v-else-if="idx === 1" viewBox="0 0 24 24" fill="none">
+                  <path d="M4 12h4l2 2 4-4 2 2h4" />
+                  <path d="M4 8h4l2 2 4-4 2 2h4" />
+                  <path d="M6 16h12" />
+                </svg>
+                <svg v-else viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="7" />
+                  <circle cx="12" cy="12" r="2" />
+                  <path d="M12 2v3M22 12h-3M12 22v-3M2 12h3" />
+                </svg>
+              </span>
+              <span class="advantages-grid__index">{{ String(idx + 1).padStart(2, '0') }}</span>
+            </div>
             <h3>{{ item.title ?? 'Преимущество' }}</h3>
             <p>{{ item.text }}</p>
           </li>
@@ -203,7 +224,7 @@ onMounted(load)
                 loading="lazy"
                 decoding="async"
               />
-              <div>
+              <div class="news-teaser__body">
                 <time v-if="item.published_at" :datetime="item.published_at">
                   {{ formatDate(item.published_at) }}
                 </time>
@@ -220,15 +241,18 @@ onMounted(load)
     <section v-if="main?.partners?.length" class="landing-section">
       <div class="container">
         <h2 class="landing-section__title">Наши партнёры</h2>
-        <div class="partners-strip" role="list">
+        <div class="partners-strip">
+          <div class="partners-strip__track" role="list">
           <a
-            v-for="partner in main.partners"
-            :key="partner.id"
+            v-for="(partner, index) in partnerTrack"
+            :key="`${partner.id}-${index}`"
             role="listitem"
             class="partners-strip__item"
             :href="partner.url ?? undefined"
             :target="partner.url ? '_blank' : undefined"
             :rel="partner.url ? 'noopener noreferrer' : undefined"
+            :aria-hidden="index >= main.partners.length || undefined"
+            :tabindex="index >= main.partners.length ? -1 : undefined"
           >
             <img
               v-if="partner.logo_path"
@@ -239,6 +263,7 @@ onMounted(load)
             />
             <span v-else>{{ partner.name }}</span>
           </a>
+          </div>
         </div>
       </div>
     </section>
@@ -289,22 +314,19 @@ onMounted(load)
 }
 
 .landing-hero__inner {
-  position: static;
-  flex: 1 1 auto;
-  min-height: 0;
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: var(--space-5);
+  min-height: 100svh;
+  padding-block: calc(var(--header-h) + var(--space-8)) var(--space-8);
 }
 
 .landing-hero__copy {
   position: relative;
   z-index: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
   width: min(74rem, calc(100% - 2rem));
-  min-height: 0;
-  height: 100%;
   margin: 0 auto;
-  padding: clamp(5rem, 12vh, 8rem) 0 var(--space-4);
 }
 
 .landing-hero__kicker,
@@ -379,28 +401,11 @@ onMounted(load)
   object-position: center;
 }
 
-.landing-hero__visual-note {
-  position: absolute;
-  z-index: 1;
-  right: max(var(--space-4), calc((100vw - 74rem) / 2));
-  bottom: var(--space-4);
-  margin: 0;
-  padding: var(--space-2) var(--space-3);
-  background: var(--color-ink);
-  color: var(--color-on-primary);
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
 .landing-search-wrap {
   position: relative;
   z-index: 2;
-  flex: 0 0 auto;
   width: min(74rem, calc(100% - 2rem));
-  margin: 0 auto;
-  padding-bottom: var(--space-5);
+  margin: var(--space-2) auto 0;
 }
 
 .landing-search {
@@ -428,10 +433,15 @@ onMounted(load)
   margin-bottom: var(--space-8);
 }
 
+.landing-section__head > div {
+  min-width: 0;
+}
+
 .landing-section__title {
   margin: 0;
   font-size: var(--text-3xl);
   letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
 }
 
 .landing-section__title--light { color: inherit; }
@@ -472,17 +482,20 @@ onMounted(load)
   gap: 0;
   margin: var(--space-8) 0 0;
   padding: 0;
+  border-block: 1px solid oklch(1 0 0 / 0.18);
   list-style: none;
 }
 
 .advantages-grid__item {
   padding: var(--space-6) 0;
-  border-bottom: 1px solid oklch(1 0 0 / 0.18);
 }
 
-.advantages-grid__item:first-child { border-top: 1px solid oklch(1 0 0 / 0.18); }
+.advantages-grid__item:not(:last-child) { border-bottom: 1px solid oklch(1 0 0 / 0.18); }
+.advantages-grid__top { display: flex; align-items: center; justify-content: space-between; }
+.advantages-grid__icon { display: grid; width: 2.25rem; height: 2.25rem; place-items: center; border: 1px solid oklch(1 0 0 / 0.32); color: oklch(0.92 0 0); }
+.advantages-grid__icon svg { width: 1.25rem; height: 1.25rem; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.5; }
 .advantages-grid__index { color: oklch(0.72 0 0); font-family: var(--font-mono); font-size: var(--text-xs); }
-.advantages-grid__item h3 { margin: var(--space-3) 0 var(--space-2); color: inherit; font-size: var(--text-xl); }
+.advantages-grid__item h3 { margin: var(--space-4) 0 var(--space-2); color: inherit; font-size: var(--text-xl); }
 .advantages-grid__item p { margin: 0; color: oklch(0.8 0 0); }
 
 .news-teaser {
@@ -493,16 +506,25 @@ onMounted(load)
   list-style: none;
 }
 
-.news-teaser__item { border-bottom: 1px solid var(--color-border); }
-.news-teaser__link { display: grid; grid-template-columns: 7rem 1fr; gap: var(--space-4); padding-block: var(--space-4); color: inherit; text-decoration: none; }
-.news-teaser__link img { width: 100%; height: 5rem; object-fit: cover; }
-.news-teaser__link time { display: block; margin-bottom: var(--space-1); color: var(--color-muted); font-family: var(--font-mono); font-size: 0.6875rem; }
-.news-teaser__link h3 { margin: 0 0 var(--space-1); font-size: var(--text-lg); }
+.news-teaser__item { background: var(--color-surface-raised); overflow: hidden; }
+.news-teaser__link { display: grid; grid-template-columns: 7rem 1fr; gap: 0; color: inherit; text-decoration: none; }
+.news-teaser__link img { width: 100%; height: 100%; min-height: 7rem; object-fit: cover; }
+.news-teaser__body { padding: var(--space-4); }
+.news-teaser__link time { display: block; margin-bottom: var(--space-2); color: var(--color-muted); font-family: var(--font-mono); font-size: var(--text-2xs); }
+.news-teaser__link h3 { margin: 0 0 var(--space-2); font-size: var(--text-lg); }
 .news-teaser__link p { margin: 0; color: var(--color-ink-secondary); font-size: var(--text-sm); }
 
-.partners-strip { display: flex; flex-wrap: wrap; gap: var(--space-6); align-items: center; padding-block: var(--space-6); border-block: 1px solid var(--color-border); }
-.partners-strip__item { color: var(--color-ink); text-decoration: none; }
-.partners-strip img { max-height: 2.5rem; width: auto; object-fit: contain; }
+.partners-strip { overflow: hidden; padding-block: var(--space-6); border-block: 1px solid var(--color-border); }
+.partners-strip__track { display: flex; width: max-content; align-items: center; gap: var(--space-10); animation: partner-marquee 38s linear infinite; }
+.partners-strip__item { display: grid; flex: 0 0 11rem; min-height: 4.5rem; place-items: center; color: var(--color-ink); text-decoration: none; }
+.partners-strip img { width: 100%; max-width: 10rem; max-height: 3.5rem; object-fit: contain; }
+.partners-strip__item > span { font-size: var(--text-lg); font-weight: 600; }
+.partners-strip:hover .partners-strip__track { animation-play-state: paused; }
+
+@keyframes partner-marquee {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
 
 .landing-cta__grid { display: grid; gap: var(--space-10); }
 .landing-cta__copy p { color: oklch(0.82 0 0); }
@@ -514,27 +536,35 @@ onMounted(load)
 
 @media (min-width: 768px) {
   .landing-search { padding: var(--space-5) var(--space-6); }
-  .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .advantages-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .advantages-grid__item { padding-right: var(--space-6); }
+  .advantages-grid__item:not(:last-child) { border-bottom: 0; }
   .advantages-grid__item:not(:first-child) { padding-left: var(--space-6); border-left: 1px solid oklch(1 0 0 / 0.18); }
   .news-teaser { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
   .news-teaser__link { grid-template-columns: 1fr; }
-  .news-teaser__link img { height: 11rem; }
+  .news-teaser__link img { height: 11rem; min-height: 0; }
+  .news-teaser__body { padding: var(--space-5); }
   .landing-cta__grid { grid-template-columns: minmax(0, 1fr) minmax(20rem, 26rem); align-items: start; }
 }
 
-@media (min-width: 1100px) {
+@media (min-width: 900px) {
+  .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1280px) {
   .cards-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 @media (max-width: 767px) {
   .landing-hero { min-height: auto; }
-  .landing-hero__inner { min-height: 29rem; }
-  .landing-hero__copy { min-height: 29rem; padding-top: 5.5rem; }
+  .landing-hero__inner { min-height: 0; padding-block: calc(var(--header-h) + var(--space-8)) var(--space-6); }
   .landing-hero__actions :deep(.btn) { width: 100%; }
-  .landing-search-wrap { padding-bottom: var(--space-4); }
   .landing-search { padding: var(--space-4); }
   .landing-section { padding-block: var(--space-16); }
+  .landing-section__head { align-items: flex-start; flex-direction: column; margin-bottom: var(--space-6); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .partners-strip__track { animation: none; }
 }
 </style>

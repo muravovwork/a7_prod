@@ -3,6 +3,17 @@ export function formatArea(value: number): string {
   return `${rounded} м²`
 }
 
+export function formatPropertyType(value: string | null | undefined): string {
+  const labels: Record<string, string> = {
+    office: 'Офис',
+    retail: 'Торговое помещение',
+    warehouse: 'Склад',
+  }
+
+  if (!value) return ''
+  return labels[value.toLowerCase()] ?? value
+}
+
 export function formatRent(value: string | number | null | undefined): string {
   if (value === null || value === undefined || value === '') return 'По запросу'
   if (typeof value === 'number' && Number.isFinite(value)) {

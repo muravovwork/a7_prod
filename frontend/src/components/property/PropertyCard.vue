@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import type { PropertyListItem } from '@/types/property'
-import { formatArea, formatRent } from '@/utils/format'
+import { formatArea, formatPropertyType, formatRent } from '@/utils/format'
 import { mediaUrl, placeholderImage } from '@/utils/media'
 
 const props = defineProps<{
@@ -27,7 +27,7 @@ const imageSrc = computed(
           width="400"
           height="260"
         />
-        <span class="property-card__type">{{ property.property_type }}</span>
+        <span class="property-card__type">{{ formatPropertyType(property.property_type) }}</span>
       </div>
       <div class="property-card__body">
         <h3 class="property-card__title">{{ property.title }}</h3>
@@ -49,9 +49,10 @@ const imageSrc = computed(
 
 <style scoped>
 .property-card {
-  border: 0;
+  background: var(--color-surface-raised);
+  border: 1px solid transparent;
   border-radius: 0;
-  overflow: visible;
+  overflow: hidden;
 }
 
 .property-card__link {
@@ -96,8 +97,7 @@ const imageSrc = computed(
 }
 
 .property-card__body {
-  padding: var(--space-4) 0 0;
-  border-top: 1px solid var(--color-border);
+  padding: var(--space-5);
 }
 
 .property-card__title {
@@ -115,8 +115,10 @@ const imageSrc = computed(
 .property-card__meta {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: var(--space-5);
+  gap: var(--space-4);
   margin: 0;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
 }
 
 .property-card__meta dt {
